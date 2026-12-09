@@ -4,6 +4,7 @@
       "id": "anthropic/claude-sonnet-5.5",
       "label": "Claude Sonnet 5.5",
       "supports_temperature": false,
+      "supports_cot_on": true,
       "reasoning_off": {"effort": "minimal"},
       "reasoning_on": {"effort": "high"}
     },
@@ -11,6 +12,7 @@
       "id": "openai/gpt-6-luna",
       "label": "GPT-6 Luna",
       "supports_temperature": false,
+      "supports_cot_on": true,
       "reasoning_off": {"effort": "none"},
       "reasoning_on": {"effort": "medium"}
     },
@@ -19,16 +21,18 @@
       "label": "Qwen 3.8 27B",
       "supports_temperature": true,
       "temperature": 0.9,
+      "supports_cot_on": true,
       "reasoning_off": {"enabled": false},
-      "reasoning_on": {"enabled": true}
+      "reasoning_on": {"max_tokens": 4096}
     },
     "deepseek": {
       "id": "deepseek/deepseek-v4-pro",
       "label": "DeepSeek V4 Pro",
       "supports_temperature": true,
       "temperature": 0.9,
+      "supports_cot_on": false,
       "reasoning_off": {"enabled": false},
-      "reasoning_on": {"enabled": true}
+      "reasoning_on": null
     }
   },
   "pilot": {

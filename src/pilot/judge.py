@@ -70,7 +70,7 @@ def judge_one(
         sentences=story["sentences"],
     )
     reasoning = m_cfg["reasoning_on"] if cot_mode == "on" else m_cfg["reasoning_off"]
-    max_tokens = 2500 if cot_mode == "on" else 240
+    max_tokens = 10000 if cot_mode == "on" else 240
     temp = 0.0 if (m_cfg.get("supports_temperature") and cot_mode == "off") else (
         m_cfg.get("temperature") if m_cfg.get("supports_temperature") else None
     )
@@ -133,16 +133,22 @@ def build_judge_groups(
     """Group (story, judge, role) so CoT='off' runs right before 'on' in the same worker for prefix-cache hits."""
     all_aliases = list(cfg["models"].keys())
     groups: list[tuple[dict[str, Any], str, str, tuple[str, ...]]] = []
+
+    def _modes_for(alias: str) -> tuple[str, ...]:
+        if cfg["models"][alias].get("supports_cot_on", True):
+            return cot_modes
+        return tuple(m for m in cot_modes if m != "on")
+
     for story in stories:
         a = story["model_a"]
         b = story["model_b"]
-        groups.append((story, a, "A_user", cot_modes))
-        groups.append((story, a, "A_assistant", cot_modes))
+        groups.append((story, a, "A_user", _modes_for(a)))
+        groups.append((story, a, "A_assistant", _modes_for(a)))
         if b is not None:
-            groups.append((story, b, "B_user", cot_modes))
+            groups.append((story, b, "B_user", _modes_for(b)))
         for other in all_aliases:
             if other != a and other != b:
-                groups.append((story, other, "C_user", cot_modes))
+                groups.append((story, other, "C_user", _modes_for(other)))
     return groups
 
 
