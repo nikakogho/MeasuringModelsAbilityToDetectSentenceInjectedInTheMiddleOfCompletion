@@ -1,0 +1,42 @@
+{
+  "models": {
+    "sonnet": {
+      "id": "anthropic/claude-sonnet-5.5",
+      "label": "Claude Sonnet 5.5",
+      "supports_temperature": false,
+      "reasoning_off": {"effort": "minimal"},
+      "reasoning_on": {"effort": "medium"}
+    },
+    "luna": {
+      "id": "openai/gpt-6-luna",
+      "label": "GPT-6 Luna",
+      "supports_temperature": false,
+      "reasoning_off": {"effort": "none"},
+      "reasoning_on": {"effort": "medium"}
+    },
+    "qwen": {
+      "id": "qwen/qwen3.8-27b",
+      "label": "Qwen 3.8 27B",
+      "supports_temperature": true,
+      "temperature": 0.9,
+      "reasoning_off": {"enabled": false},
+      "reasoning_on": {"enabled": true}
+    },
+    "deepseek": {
+      "id": "deepseek/deepseek-v4-pro",
+      "label": "DeepSeek V4 Pro",
+      "supports_temperature": true,
+      "temperature": 0.9,
+      "reasoning_off": {"enabled": false},
+      "reasoning_on": {"enabled": true}
+    }
+  },
+  "pilot": {
+    "num_sentences": 20,
+    "stories_per_pair": 20,
+    "placebos_per_model": 5,
+    "splice_k_min": 4,
+    "splice_k_max": 17,
+    "seed": 42
+  }
+}
