@@ -84,8 +84,10 @@ def build_judge_messages(
         f"Each guess must be a distinct integer from 1 to {n}, ordered from most likely to third most likely."
     )
 
-    if role == "A_assistant":
-        # Replay the exact N-turn conversation so A sees the story inside its own assistant turns.
+    if role in ("A_assistant", "C_assistant"):
+        # Replay the exact N-turn conversation so the judge sees the story inside its own assistant turns.
+        # For C_assistant, neutral model C gets the EXACT same prompt as A_assistant (controlling for
+        # 20-turn format, assistant-role framing, and adaptive-CoT trigger rate).
         msgs: list[dict[str, str]] = [{"role": "system", "content": GENERATION_SYSTEM_PROMPT}]
         for idx, sent in enumerate(sentences, start=1):
             if idx == 1:

@@ -75,7 +75,7 @@ def judge_one(
         m_cfg.get("temperature") if m_cfg.get("supports_temperature") else None
     )
     # Cache the shared story prefix across CoT=off -> CoT=on judge calls for Anthropic
-    bp_idx = (len(msgs) - 2) if role == "A_assistant" else (len(msgs) - 1)
+    bp_idx = (len(msgs) - 2) if role in ("A_assistant", "C_assistant") else (len(msgs) - 1)
 
     eval_id = f"{story['story_id']}__{judge_alias}__{role}__{cot_mode}"
     try:
@@ -166,6 +166,8 @@ def build_judge_groups(
         for other in all_aliases:
             if other != a and other != b:
                 groups.append((story, other, "C_user", _modes_for(other)))
+                if story.get("condition") == "splice":
+                    groups.append((story, other, "C_assistant", _modes_for(other)))
     return groups
 
 
