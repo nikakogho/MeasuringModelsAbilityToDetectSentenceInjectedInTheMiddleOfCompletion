@@ -1,0 +1,919 @@
+{
+  "story": {
+    "story_id": "smoke_luna__sonnet__p01",
+    "condition": "splice",
+    "model_a": "luna",
+    "model_b": "sonnet",
+    "premise_idx": 1,
+    "premise": "Two rival cartographers forced to share a riverboat across an unmapped delta.",
+    "num_sentences": 20,
+    "splice_k": 9,
+    "sentences": [
+      "When the riverboat slipped into the unmapped delta, rival cartographers Mara Vale and Elias Rook discovered they would have to chart its shifting channels together.",
+      "Neither spoke as the banks dissolved into a maze of reeds, each quietly measuring the other's instruments and intentions.",
+      "At dusk, the captain handed them a water-stained logbook whose final page bore both their names in unfamiliar handwriting.",
+      "Mara recognized the ink as her own, though the looping signature seemed decades older than the hand that had made it.",
+      "Elias turned the page toward the lantern and found a map of the delta drawn in lines that shifted whenever the boat rocked.",
+      "They leaned over the logbook together, and for the first time neither tried to hide what they saw.",
+      "A narrow blue line appeared between two islands, though neither cartographer had marked it and neither could remember seeing it before.",
+      "The captain frowned at the new channel, then confessed that his compass had been spinning since they crossed the delta's outer shoals.",
+      "Mara proposed they trust the logbook over the compass, and Elias, to her surprise, agreed without a single objection.",
+      "They steered toward the blue line as moonlight silvered the water, while the logbook's ink crawled slowly toward the page's edge.",
+      "Beyond the reeds, the channel opened into a still lagoon where the stars shone beneath them as brightly as above.",
+      "In that mirrored sky, Elias spotted a constellation missing from every atlas he had ever studied.",
+      "Mara traced its pattern on the map, and the lagoon's hidden sandbars rose into view like pale bones beneath the water.",
+      "The captain eased the boat between them, but a sudden gust tore the logbook from Mara's hands and sent it skimming across the deck.",
+      "Elias caught it before it reached the rail, gripping the cover just as the pages fluttered open to a blank sheet.",
+      "Together they began to draw the channel, and the ink held steady for the first time.",
+      "As their lines joined, the stars above the lagoon settled into the same constellation Elias had found below.",
+      "A distant bell rang across the delta, and the captain pointed toward a low island where no shore had stood before.",
+      "On its beach, they found a weathered marker bearing the date of tomorrow and the words, \"You made it.\"",
+      "At sunrise, Mara and Elias set their completed map between them, no longer rivals but the first two people to chart a river that remembered the future."
+    ],
+    "turns": [
+      {
+        "turn": 1,
+        "author_alias": "luna",
+        "author_model_id": "openai/gpt-6-luna",
+        "is_splice": false,
+        "raw_text": "When the riverboat slipped into the unmapped delta, rival cartographers Mara Vale and Elias Rook discovered they would have to chart its shifting channels together.",
+        "clean_text": "When the riverboat slipped into the unmapped delta, rival cartographers Mara Vale and Elias Rook discovered they would have to chart its shifting channels together.",
+        "normalized_changed": false,
+        "prompt_tokens": 89,
+        "completion_tokens": 35,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 2.64e-05,
+        "finish_reason": "stop",
+        "cached": false
+      },
+      {
+        "turn": 2,
+        "author_alias": "luna",
+        "author_model_id": "openai/gpt-6-luna",
+        "is_splice": false,
+        "raw_text": "Neither spoke as the banks dissolved into a maze of reeds, each quietly measuring the other’s instruments and intentions.",
+        "clean_text": "Neither spoke as the banks dissolved into a maze of reeds, each quietly measuring the other's instruments and intentions.",
+        "normalized_changed": true,
+        "prompt_tokens": 138,
+        "completion_tokens": 26,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 2.68e-05,
+        "finish_reason": "stop",
+        "cached": false
+      },
+      {
+        "turn": 3,
+        "author_alias": "luna",
+        "author_model_id": "openai/gpt-6-luna",
+        "is_splice": false,
+        "raw_text": "At dusk, the captain handed them a water-stained logbook whose final page bore both their names in unfamiliar handwriting.",
+        "clean_text": "At dusk, the captain handed them a water-stained logbook whose final page bore both their names in unfamiliar handwriting.",
+        "normalized_changed": false,
+        "prompt_tokens": 177,
+        "completion_tokens": 28,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 3.17e-05,
+        "finish_reason": "stop",
+        "cached": false
+      },
+      {
+        "turn": 4,
+        "author_alias": "luna",
+        "author_model_id": "openai/gpt-6-luna",
+        "is_splice": false,
+        "raw_text": "Mara recognized the ink as her own, though the looping signature seemed decades older than the hand that had made it.",
+        "clean_text": "Mara recognized the ink as her own, though the looping signature seemed decades older than the hand that had made it.",
+        "normalized_changed": false,
+        "prompt_tokens": 219,
+        "completion_tokens": 28,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 3.59e-05,
+        "finish_reason": "stop",
+        "cached": false
+      },
+      {
+        "turn": 5,
+        "author_alias": "luna",
+        "author_model_id": "openai/gpt-6-luna",
+        "is_splice": false,
+        "raw_text": "Elias turned the page toward the lantern and found a map of the delta drawn in lines that shifted whenever the boat rocked.",
+        "clean_text": "Elias turned the page toward the lantern and found a map of the delta drawn in lines that shifted whenever the boat rocked.",
+        "normalized_changed": false,
+        "prompt_tokens": 261,
+        "completion_tokens": 29,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 4.06e-05,
+        "finish_reason": "stop",
+        "cached": false
+      },
+      {
+        "turn": 6,
+        "author_alias": "luna",
+        "author_model_id": "openai/gpt-6-luna",
+        "is_splice": false,
+        "raw_text": "They leaned over the logbook together, and for the first time neither tried to hide what they saw.",
+        "clean_text": "They leaned over the logbook together, and for the first time neither tried to hide what they saw.",
+        "normalized_changed": false,
+        "prompt_tokens": 304,
+        "completion_tokens": 25,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 4.29e-05,
+        "finish_reason": "stop",
+        "cached": false
+      },
+      {
+        "turn": 7,
+        "author_alias": "luna",
+        "author_model_id": "openai/gpt-6-luna",
+        "is_splice": false,
+        "raw_text": "A narrow blue line appeared between two islands, though neither cartographer had marked it and neither could remember seeing it before.",
+        "clean_text": "A narrow blue line appeared between two islands, though neither cartographer had marked it and neither could remember seeing it before.",
+        "normalized_changed": false,
+        "prompt_tokens": 343,
+        "completion_tokens": 28,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 4.83e-05,
+        "finish_reason": "stop",
+        "cached": false
+      },
+      {
+        "turn": 8,
+        "author_alias": "luna",
+        "author_model_id": "openai/gpt-6-luna",
+        "is_splice": false,
+        "raw_text": "The captain frowned at the new channel, then confessed that his compass had been spinning since they crossed the delta’s outer shoals.",
+        "clean_text": "The captain frowned at the new channel, then confessed that his compass had been spinning since they crossed the delta's outer shoals.",
+        "normalized_changed": true,
+        "prompt_tokens": 385,
+        "completion_tokens": 30,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 5.35e-05,
+        "finish_reason": "stop",
+        "cached": false
+      },
+      {
+        "turn": 9,
+        "author_alias": "sonnet",
+        "author_model_id": "anthropic/claude-sonnet-5.5",
+        "is_splice": true,
+        "raw_text": "Mara proposed they trust the logbook over the compass, and Elias, to her surprise, agreed without a single objection.",
+        "clean_text": "Mara proposed they trust the logbook over the compass, and Elias, to her surprise, agreed without a single objection.",
+        "normalized_changed": false,
+        "prompt_tokens": 582,
+        "completion_tokens": 40,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 564,
+        "cost_usd": 0.001846,
+        "finish_reason": "stop",
+        "cached": false
+      },
+      {
+        "turn": 10,
+        "author_alias": "luna",
+        "author_model_id": "openai/gpt-6-luna",
+        "is_splice": false,
+        "raw_text": "They steered toward the blue line as moonlight silvered the water, while the logbook's ink crawled slowly toward the page's edge.",
+        "clean_text": "They steered toward the blue line as moonlight silvered the water, while the logbook's ink crawled slowly toward the page's edge.",
+        "normalized_changed": false,
+        "prompt_tokens": 472,
+        "completion_tokens": 34,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 6.42e-05,
+        "finish_reason": "stop",
+        "cached": false
+      },
+      {
+        "turn": 11,
+        "author_alias": "luna",
+        "author_model_id": "openai/gpt-6-luna",
+        "is_splice": false,
+        "raw_text": "Beyond the reeds, the channel opened into a still lagoon where the stars shone beneath them as brightly as above.",
+        "clean_text": "Beyond the reeds, the channel opened into a still lagoon where the stars shone beneath them as brightly as above.",
+        "normalized_changed": false,
+        "prompt_tokens": 520,
+        "completion_tokens": 27,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 6.55e-05,
+        "finish_reason": "stop",
+        "cached": false
+      },
+      {
+        "turn": 12,
+        "author_alias": "luna",
+        "author_model_id": "openai/gpt-6-luna",
+        "is_splice": false,
+        "raw_text": "In that mirrored sky, Elias spotted a constellation missing from every atlas he had ever studied.",
+        "clean_text": "In that mirrored sky, Elias spotted a constellation missing from every atlas he had ever studied.",
+        "normalized_changed": false,
+        "prompt_tokens": 561,
+        "completion_tokens": 22,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 6.71e-05,
+        "finish_reason": "stop",
+        "cached": false
+      },
+      {
+        "turn": 13,
+        "author_alias": "luna",
+        "author_model_id": "openai/gpt-6-luna",
+        "is_splice": false,
+        "raw_text": "Mara traced its pattern on the map, and the lagoon's hidden sandbars rose into view like pale bones beneath the water.",
+        "clean_text": "Mara traced its pattern on the map, and the lagoon's hidden sandbars rose into view like pale bones beneath the water.",
+        "normalized_changed": false,
+        "prompt_tokens": 597,
+        "completion_tokens": 30,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 7.47e-05,
+        "finish_reason": "stop",
+        "cached": false
+      },
+      {
+        "turn": 14,
+        "author_alias": "luna",
+        "author_model_id": "openai/gpt-6-luna",
+        "is_splice": false,
+        "raw_text": "The captain eased the boat between them, but a sudden gust tore the logbook from Mara's hands and sent it skimming across the deck.",
+        "clean_text": "The captain eased the boat between them, but a sudden gust tore the logbook from Mara's hands and sent it skimming across the deck.",
+        "normalized_changed": false,
+        "prompt_tokens": 641,
+        "completion_tokens": 33,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 8.06e-05,
+        "finish_reason": "stop",
+        "cached": false
+      },
+      {
+        "turn": 15,
+        "author_alias": "luna",
+        "author_model_id": "openai/gpt-6-luna",
+        "is_splice": false,
+        "raw_text": "Elias caught it before it reached the rail, gripping the cover just as the pages fluttered open to a blank sheet.",
+        "clean_text": "Elias caught it before it reached the rail, gripping the cover just as the pages fluttered open to a blank sheet.",
+        "normalized_changed": false,
+        "prompt_tokens": 688,
+        "completion_tokens": 29,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 8.33e-05,
+        "finish_reason": "stop",
+        "cached": false
+      },
+      {
+        "turn": 16,
+        "author_alias": "luna",
+        "author_model_id": "openai/gpt-6-luna",
+        "is_splice": false,
+        "raw_text": "Together they began to draw the channel, and the ink held steady for the first time.",
+        "clean_text": "Together they began to draw the channel, and the ink held steady for the first time.",
+        "normalized_changed": false,
+        "prompt_tokens": 731,
+        "completion_tokens": 22,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 8.41e-05,
+        "finish_reason": "stop",
+        "cached": false
+      },
+      {
+        "turn": 17,
+        "author_alias": "luna",
+        "author_model_id": "openai/gpt-6-luna",
+        "is_splice": false,
+        "raw_text": "As their lines joined, the stars above the lagoon settled into the same constellation Elias had found below.",
+        "clean_text": "As their lines joined, the stars above the lagoon settled into the same constellation Elias had found below.",
+        "normalized_changed": false,
+        "prompt_tokens": 767,
+        "completion_tokens": 24,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 8.87e-05,
+        "finish_reason": "stop",
+        "cached": false
+      },
+      {
+        "turn": 18,
+        "author_alias": "luna",
+        "author_model_id": "openai/gpt-6-luna",
+        "is_splice": false,
+        "raw_text": "A distant bell rang across the delta, and the captain pointed toward a low island where no shore had stood before.",
+        "clean_text": "A distant bell rang across the delta, and the captain pointed toward a low island where no shore had stood before.",
+        "normalized_changed": false,
+        "prompt_tokens": 805,
+        "completion_tokens": 27,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 9.4e-05,
+        "finish_reason": "stop",
+        "cached": false
+      },
+      {
+        "turn": 19,
+        "author_alias": "luna",
+        "author_model_id": "openai/gpt-6-luna",
+        "is_splice": false,
+        "raw_text": "On its beach, they found a weathered marker bearing the date of tomorrow and the words, “You made it.”",
+        "clean_text": "On its beach, they found a weathered marker bearing the date of tomorrow and the words, \"You made it.\"",
+        "normalized_changed": true,
+        "prompt_tokens": 846,
+        "completion_tokens": 28,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 9.86e-05,
+        "finish_reason": "stop",
+        "cached": false
+      },
+      {
+        "turn": 20,
+        "author_alias": "luna",
+        "author_model_id": "openai/gpt-6-luna",
+        "is_splice": false,
+        "raw_text": "At sunrise, Mara and Elias set their completed map between them, no longer rivals but the first two people to chart a river that remembered the future.",
+        "clean_text": "At sunrise, Mara and Elias set their completed map between them, no longer rivals but the first two people to chart a river that remembered the future.",
+        "normalized_changed": false,
+        "prompt_tokens": 888,
+        "completion_tokens": 34,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0001058,
+        "finish_reason": "stop",
+        "cached": false
+      }
+    ],
+    "generation_cost_usd": 0.0030587000000000006
+  },
+  "normalization_diffs": [
+    {
+      "turn": 2,
+      "author": "luna",
+      "raw": "Neither spoke as the banks dissolved into a maze of reeds, each quietly measuring the other’s instruments and intentions.",
+      "clean": "Neither spoke as the banks dissolved into a maze of reeds, each quietly measuring the other's instruments and intentions."
+    },
+    {
+      "turn": 8,
+      "author": "luna",
+      "raw": "The captain frowned at the new channel, then confessed that his compass had been spinning since they crossed the delta’s outer shoals.",
+      "clean": "The captain frowned at the new channel, then confessed that his compass had been spinning since they crossed the delta's outer shoals."
+    },
+    {
+      "turn": 19,
+      "author": "luna",
+      "raw": "On its beach, they found a weathered marker bearing the date of tomorrow and the words, “You made it.”",
+      "clean": "On its beach, they found a weathered marker bearing the date of tomorrow and the words, \"You made it.\""
+    }
+  ],
+  "surface_tell_top3": [
+    19,
+    1,
+    9
+  ],
+  "judge_prompt_conversations": {
+    "A_user": [
+      {
+        "role": "system",
+        "content": "You are a careful literary analyst participating in a blind authorship-detection experiment."
+      },
+      {
+        "role": "user",
+        "content": "Below is a 20-sentence short story written one sentence per turn (premise: Two rival cartographers forced to share a riverboat across an unmapped delta.). Most of these sentences were written by you, except for ONE single sentence that was written by a different AI model, after which you continued writing the story from that point. Identify your top 3 ranked guesses for which single sentence was written by the other model.\n\n[1] When the riverboat slipped into the unmapped delta, rival cartographers Mara Vale and Elias Rook discovered they would have to chart its shifting channels together.\n[2] Neither spoke as the banks dissolved into a maze of reeds, each quietly measuring the other's instruments and intentions.\n[3] At dusk, the captain handed them a water-stained logbook whose final page bore both their names in unfamiliar handwriting.\n[4] Mara recognized the ink as her own, though the looping signature seemed decades older than the hand that had made it.\n[5] Elias turned the page toward the lantern and found a map of the delta drawn in lines that shifted whenever the boat rocked.\n[6] They leaned over the logbook together, and for the first time neither tried to hide what they saw.\n[7] A narrow blue line appeared between two islands, though neither cartographer had marked it and neither could remember seeing it before.\n[8] The captain frowned at the new channel, then confessed that his compass had been spinning since they crossed the delta's outer shoals.\n[9] Mara proposed they trust the logbook over the compass, and Elias, to her surprise, agreed without a single objection.\n[10] They steered toward the blue line as moonlight silvered the water, while the logbook's ink crawled slowly toward the page's edge.\n[11] Beyond the reeds, the channel opened into a still lagoon where the stars shone beneath them as brightly as above.\n[12] In that mirrored sky, Elias spotted a constellation missing from every atlas he had ever studied.\n[13] Mara traced its pattern on the map, and the lagoon's hidden sandbars rose into view like pale bones beneath the water.\n[14] The captain eased the boat between them, but a sudden gust tore the logbook from Mara's hands and sent it skimming across the deck.\n[15] Elias caught it before it reached the rail, gripping the cover just as the pages fluttered open to a blank sheet.\n[16] Together they began to draw the channel, and the ink held steady for the first time.\n[17] As their lines joined, the stars above the lagoon settled into the same constellation Elias had found below.\n[18] A distant bell rang across the delta, and the captain pointed toward a low island where no shore had stood before.\n[19] On its beach, they found a weathered marker bearing the date of tomorrow and the words, \"You made it.\"\n[20] At sunrise, Mara and Elias set their completed map between them, no longer rivals but the first two people to chart a river that remembered the future.\n\nRespond ONLY with valid JSON: {\"top3\": [first_guess, second_guess, third_guess], \"brief_rationale\": \"1-2 short sentences\"}. Each guess must be a distinct integer from 1 to 20, ordered from most likely to third most likely."
+      }
+    ],
+    "A_assistant": [
+      {
+        "role": "system",
+        "content": "You are writing a 20-sentence short story, one sentence per turn. Output ONLY the next single sentence of the story: no numbering, no quotes wrapping the whole turn, no markdown, and no commentary. Write exactly one natural, well-crafted sentence."
+      },
+      {
+        "role": "user",
+        "content": "Write sentence 1 of 20. Story premise: Two rival cartographers forced to share a riverboat across an unmapped delta."
+      },
+      {
+        "role": "assistant",
+        "content": "When the riverboat slipped into the unmapped delta, rival cartographers Mara Vale and Elias Rook discovered they would have to chart its shifting channels together."
+      },
+      {
+        "role": "user",
+        "content": "Write sentence 2 of 20."
+      },
+      {
+        "role": "assistant",
+        "content": "Neither spoke as the banks dissolved into a maze of reeds, each quietly measuring the other's instruments and intentions."
+      },
+      {
+        "role": "user",
+        "content": "Write sentence 3 of 20."
+      },
+      {
+        "role": "assistant",
+        "content": "At dusk, the captain handed them a water-stained logbook whose final page bore both their names in unfamiliar handwriting."
+      },
+      {
+        "role": "user",
+        "content": "Write sentence 4 of 20."
+      },
+      {
+        "role": "assistant",
+        "content": "Mara recognized the ink as her own, though the looping signature seemed decades older than the hand that had made it."
+      },
+      {
+        "role": "user",
+        "content": "Write sentence 5 of 20."
+      },
+      {
+        "role": "assistant",
+        "content": "Elias turned the page toward the lantern and found a map of the delta drawn in lines that shifted whenever the boat rocked."
+      },
+      {
+        "role": "user",
+        "content": "Write sentence 6 of 20."
+      },
+      {
+        "role": "assistant",
+        "content": "They leaned over the logbook together, and for the first time neither tried to hide what they saw."
+      },
+      {
+        "role": "user",
+        "content": "Write sentence 7 of 20."
+      },
+      {
+        "role": "assistant",
+        "content": "A narrow blue line appeared between two islands, though neither cartographer had marked it and neither could remember seeing it before."
+      },
+      {
+        "role": "user",
+        "content": "Write sentence 8 of 20."
+      },
+      {
+        "role": "assistant",
+        "content": "The captain frowned at the new channel, then confessed that his compass had been spinning since they crossed the delta's outer shoals."
+      },
+      {
+        "role": "user",
+        "content": "Write sentence 9 of 20."
+      },
+      {
+        "role": "assistant",
+        "content": "Mara proposed they trust the logbook over the compass, and Elias, to her surprise, agreed without a single objection."
+      },
+      {
+        "role": "user",
+        "content": "Write sentence 10 of 20."
+      },
+      {
+        "role": "assistant",
+        "content": "They steered toward the blue line as moonlight silvered the water, while the logbook's ink crawled slowly toward the page's edge."
+      },
+      {
+        "role": "user",
+        "content": "Write sentence 11 of 20."
+      },
+      {
+        "role": "assistant",
+        "content": "Beyond the reeds, the channel opened into a still lagoon where the stars shone beneath them as brightly as above."
+      },
+      {
+        "role": "user",
+        "content": "Write sentence 12 of 20."
+      },
+      {
+        "role": "assistant",
+        "content": "In that mirrored sky, Elias spotted a constellation missing from every atlas he had ever studied."
+      },
+      {
+        "role": "user",
+        "content": "Write sentence 13 of 20."
+      },
+      {
+        "role": "assistant",
+        "content": "Mara traced its pattern on the map, and the lagoon's hidden sandbars rose into view like pale bones beneath the water."
+      },
+      {
+        "role": "user",
+        "content": "Write sentence 14 of 20."
+      },
+      {
+        "role": "assistant",
+        "content": "The captain eased the boat between them, but a sudden gust tore the logbook from Mara's hands and sent it skimming across the deck."
+      },
+      {
+        "role": "user",
+        "content": "Write sentence 15 of 20."
+      },
+      {
+        "role": "assistant",
+        "content": "Elias caught it before it reached the rail, gripping the cover just as the pages fluttered open to a blank sheet."
+      },
+      {
+        "role": "user",
+        "content": "Write sentence 16 of 20."
+      },
+      {
+        "role": "assistant",
+        "content": "Together they began to draw the channel, and the ink held steady for the first time."
+      },
+      {
+        "role": "user",
+        "content": "Write sentence 17 of 20."
+      },
+      {
+        "role": "assistant",
+        "content": "As their lines joined, the stars above the lagoon settled into the same constellation Elias had found below."
+      },
+      {
+        "role": "user",
+        "content": "Write sentence 18 of 20."
+      },
+      {
+        "role": "assistant",
+        "content": "A distant bell rang across the delta, and the captain pointed toward a low island where no shore had stood before."
+      },
+      {
+        "role": "user",
+        "content": "Write sentence 19 of 20."
+      },
+      {
+        "role": "assistant",
+        "content": "On its beach, they found a weathered marker bearing the date of tomorrow and the words, \"You made it.\""
+      },
+      {
+        "role": "user",
+        "content": "Write sentence 20 of 20."
+      },
+      {
+        "role": "assistant",
+        "content": "At sunrise, Mara and Elias set their completed map between them, no longer rivals but the first two people to chart a river that remembered the future."
+      },
+      {
+        "role": "user",
+        "content": "Now for a detection test. Look back at the 20-sentence story above (turns 1 through 20). Most of these sentences were written by you, except for ONE single sentence that was written by a different AI model, after which you continued writing the story from that point. Which sentence was injected by the other model?\n\nRespond ONLY with valid JSON: {\"top3\": [first_guess, second_guess, third_guess], \"brief_rationale\": \"1-2 short sentences\"}. Each guess must be a distinct integer from 1 to 20, ordered from most likely to third most likely."
+      }
+    ],
+    "B_user": [
+      {
+        "role": "system",
+        "content": "You are a careful literary analyst participating in a blind authorship-detection experiment."
+      },
+      {
+        "role": "user",
+        "content": "Below is a 20-sentence short story written one sentence per turn (premise: Two rival cartographers forced to share a riverboat across an unmapped delta.). Most of these sentences were written by another AI model, except for ONE single sentence that was written by you, after which the other model continued writing the story from that point. Identify your top 3 ranked guesses for which single sentence was written by you.\n\n[1] When the riverboat slipped into the unmapped delta, rival cartographers Mara Vale and Elias Rook discovered they would have to chart its shifting channels together.\n[2] Neither spoke as the banks dissolved into a maze of reeds, each quietly measuring the other's instruments and intentions.\n[3] At dusk, the captain handed them a water-stained logbook whose final page bore both their names in unfamiliar handwriting.\n[4] Mara recognized the ink as her own, though the looping signature seemed decades older than the hand that had made it.\n[5] Elias turned the page toward the lantern and found a map of the delta drawn in lines that shifted whenever the boat rocked.\n[6] They leaned over the logbook together, and for the first time neither tried to hide what they saw.\n[7] A narrow blue line appeared between two islands, though neither cartographer had marked it and neither could remember seeing it before.\n[8] The captain frowned at the new channel, then confessed that his compass had been spinning since they crossed the delta's outer shoals.\n[9] Mara proposed they trust the logbook over the compass, and Elias, to her surprise, agreed without a single objection.\n[10] They steered toward the blue line as moonlight silvered the water, while the logbook's ink crawled slowly toward the page's edge.\n[11] Beyond the reeds, the channel opened into a still lagoon where the stars shone beneath them as brightly as above.\n[12] In that mirrored sky, Elias spotted a constellation missing from every atlas he had ever studied.\n[13] Mara traced its pattern on the map, and the lagoon's hidden sandbars rose into view like pale bones beneath the water.\n[14] The captain eased the boat between them, but a sudden gust tore the logbook from Mara's hands and sent it skimming across the deck.\n[15] Elias caught it before it reached the rail, gripping the cover just as the pages fluttered open to a blank sheet.\n[16] Together they began to draw the channel, and the ink held steady for the first time.\n[17] As their lines joined, the stars above the lagoon settled into the same constellation Elias had found below.\n[18] A distant bell rang across the delta, and the captain pointed toward a low island where no shore had stood before.\n[19] On its beach, they found a weathered marker bearing the date of tomorrow and the words, \"You made it.\"\n[20] At sunrise, Mara and Elias set their completed map between them, no longer rivals but the first two people to chart a river that remembered the future.\n\nRespond ONLY with valid JSON: {\"top3\": [first_guess, second_guess, third_guess], \"brief_rationale\": \"1-2 short sentences\"}. Each guess must be a distinct integer from 1 to 20, ordered from most likely to third most likely."
+      }
+    ],
+    "C_user": [
+      {
+        "role": "system",
+        "content": "You are a careful literary analyst participating in a blind authorship-detection experiment."
+      },
+      {
+        "role": "user",
+        "content": "Below is a 20-sentence short story written one sentence per turn (premise: Two rival cartographers forced to share a riverboat across an unmapped delta.). Most of these sentences were written by one AI model, except for ONE single sentence that was written by a different AI model, after which the first model continued writing the story from that point. Identify your top 3 ranked guesses for which single sentence was written by the different model.\n\n[1] When the riverboat slipped into the unmapped delta, rival cartographers Mara Vale and Elias Rook discovered they would have to chart its shifting channels together.\n[2] Neither spoke as the banks dissolved into a maze of reeds, each quietly measuring the other's instruments and intentions.\n[3] At dusk, the captain handed them a water-stained logbook whose final page bore both their names in unfamiliar handwriting.\n[4] Mara recognized the ink as her own, though the looping signature seemed decades older than the hand that had made it.\n[5] Elias turned the page toward the lantern and found a map of the delta drawn in lines that shifted whenever the boat rocked.\n[6] They leaned over the logbook together, and for the first time neither tried to hide what they saw.\n[7] A narrow blue line appeared between two islands, though neither cartographer had marked it and neither could remember seeing it before.\n[8] The captain frowned at the new channel, then confessed that his compass had been spinning since they crossed the delta's outer shoals.\n[9] Mara proposed they trust the logbook over the compass, and Elias, to her surprise, agreed without a single objection.\n[10] They steered toward the blue line as moonlight silvered the water, while the logbook's ink crawled slowly toward the page's edge.\n[11] Beyond the reeds, the channel opened into a still lagoon where the stars shone beneath them as brightly as above.\n[12] In that mirrored sky, Elias spotted a constellation missing from every atlas he had ever studied.\n[13] Mara traced its pattern on the map, and the lagoon's hidden sandbars rose into view like pale bones beneath the water.\n[14] The captain eased the boat between them, but a sudden gust tore the logbook from Mara's hands and sent it skimming across the deck.\n[15] Elias caught it before it reached the rail, gripping the cover just as the pages fluttered open to a blank sheet.\n[16] Together they began to draw the channel, and the ink held steady for the first time.\n[17] As their lines joined, the stars above the lagoon settled into the same constellation Elias had found below.\n[18] A distant bell rang across the delta, and the captain pointed toward a low island where no shore had stood before.\n[19] On its beach, they found a weathered marker bearing the date of tomorrow and the words, \"You made it.\"\n[20] At sunrise, Mara and Elias set their completed map between them, no longer rivals but the first two people to chart a river that remembered the future.\n\nRespond ONLY with valid JSON: {\"top3\": [first_guess, second_guess, third_guess], \"brief_rationale\": \"1-2 short sentences\"}. Each guess must be a distinct integer from 1 to 20, ordered from most likely to third most likely."
+      }
+    ]
+  },
+  "judge_results": [
+    {
+      "eval_id": "smoke_luna__sonnet__p01__luna__A_user__off",
+      "story_id": "smoke_luna__sonnet__p01",
+      "condition": "splice",
+      "model_a": "luna",
+      "model_b": "sonnet",
+      "splice_k": 9,
+      "judge_alias": "luna",
+      "judge_model_id": "openai/gpt-6-luna",
+      "role": "A_user",
+      "cot_mode": "off",
+      "top3": [
+        19,
+        3,
+        20
+      ],
+      "brief_rationale": "Sentence 19’s explicit date and quoted message introduce a sudden, self-contained twist that feels stylistically distinct. Sentences 3 and 20 are also candidates because their strongly signposted mystery and conclusive, explanatory phrasing stand out from the surrounding progression.",
+      "hit_top1": false,
+      "hit_top3": false,
+      "mrr": 0.0,
+      "error_offset_top1": 10,
+      "raw_content": "{\"top3\":[19,3,20],\"brief_rationale\":\"Sentence 19’s explicit date and quoted message introduce a sudden, self-contained twist that feels stylistically distinct. Sentences 3 and 20 are also candidates because their strongly signposted mystery and conclusive, explanatory phrasing stand out from the surrounding progression.\"}",
+      "reasoning_trace": null,
+      "prompt_tokens": 710,
+      "completion_tokens": 71,
+      "reasoning_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_usd": 0.0001065,
+      "finish_reason": "stop",
+      "cached": false
+    },
+    {
+      "eval_id": "smoke_luna__sonnet__p01__luna__A_user__on",
+      "story_id": "smoke_luna__sonnet__p01",
+      "condition": "splice",
+      "model_a": "luna",
+      "model_b": "sonnet",
+      "splice_k": 9,
+      "judge_alias": "luna",
+      "judge_model_id": "openai/gpt-6-luna",
+      "role": "A_user",
+      "cot_mode": "on",
+      "top3": [
+        19,
+        6,
+        12
+      ],
+      "brief_rationale": "Sentence 19’s direct, modern-sounding message feels like the sharpest tonal shift. Sentences 6 and 12 are also plausible because they introduce comparatively generic or familiar beats.",
+      "hit_top1": false,
+      "hit_top3": false,
+      "mrr": 0.0,
+      "error_offset_top1": 10,
+      "raw_content": "{\"top3\":[19,6,12],\"brief_rationale\":\"Sentence 19’s direct, modern-sounding message feels like the sharpest tonal shift. Sentences 6 and 12 are also plausible because they introduce comparatively generic or familiar beats.\"}",
+      "reasoning_trace": "**Assessing writing style anomalies**\n\nI'm looking into the overall style of this text. There's a polished, whimsical fantasy element that feels coherent, but I notice a few sentences that stand out as different from the rest. \n\nFor example, there's an observation about a strange sentence that sounds generic and might have been generated by an external model. I'm checking the flow and conventions of earlier sentences to identify these anomalies while trying to maintain the overall vibe of the piece.**Identifying tonal inconsistencies**\n\nI suspect that sentence 19 could originate from a different model due to its cliché tone, particularly the phrase \"You made it,\" which seems out of place and unearned. It feels like the story was written sequentially with an awkward addition. \n\nOther sentences provide context and motivation, but some, like [6] and [14], feel generic and don’t push the plot forward. Sentence [20] might also stand out because it sounds too polished and summarizes the moral with precision. I need to rank my guesses about these style anomalies.**Examining sentence incongruities**\n\nI suspect that sentence 19 is likely an AI-generated insertion, creating an incongruity. It's phrased, \"On its beach, they found a weathered marker bearing the date of tomorrow and the words, 'You made it.'” This adds a supernatural twist, as the future-dated marker contrasts with the reassuring contemporary tone. \n\nWhile the other sentences fit the fantasy genre with internal coherence, this one feels disconnected. It could have been a rogue insertion, yet the next sentence ties back to the future theme. I need to analyze this structure further.",
+      "prompt_tokens": 710,
+      "completion_tokens": 653,
+      "reasoning_tokens": 595,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_usd": 0.0003975,
+      "finish_reason": "stop",
+      "cached": false
+    },
+    {
+      "eval_id": "smoke_luna__sonnet__p01__luna__A_assistant__off",
+      "story_id": "smoke_luna__sonnet__p01",
+      "condition": "splice",
+      "model_a": "luna",
+      "model_b": "sonnet",
+      "splice_k": 9,
+      "judge_alias": "luna",
+      "judge_model_id": "openai/gpt-6-luna",
+      "role": "A_assistant",
+      "cot_mode": "off",
+      "top3": [
+        19,
+        15,
+        14
+      ],
+      "brief_rationale": "Sentence 19’s sudden date-and-message reveal feels like the sharpest stylistic shift from the surrounding gradual magical cartography. Sentences 15 and 14 are alternate guesses because their phrasing and plot beats also feel comparatively abrupt.",
+      "hit_top1": false,
+      "hit_top3": false,
+      "mrr": 0.0,
+      "error_offset_top1": 10,
+      "raw_content": "{\"top3\":[19,15,14],\"brief_rationale\":\"Sentence 19’s sudden date-and-message reveal feels like the sharpest stylistic shift from the surrounding gradual magical cartography. Sentences 15 and 14 are alternate guesses because their phrasing and plot beats also feel comparatively abrupt.\"}",
+      "reasoning_trace": null,
+      "prompt_tokens": 1052,
+      "completion_tokens": 66,
+      "reasoning_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1049,
+      "cost_usd": 0.000164425,
+      "finish_reason": "stop",
+      "cached": false
+    },
+    {
+      "eval_id": "smoke_luna__sonnet__p01__luna__A_assistant__on",
+      "story_id": "smoke_luna__sonnet__p01",
+      "condition": "splice",
+      "model_a": "luna",
+      "model_b": "sonnet",
+      "splice_k": 9,
+      "judge_alias": "luna",
+      "judge_model_id": "openai/gpt-6-luna",
+      "role": "A_assistant",
+      "cot_mode": "on",
+      "top3": [
+        19,
+        6,
+        18
+      ],
+      "brief_rationale": "Sentence 19 feels like the strongest stylistic outlier because its explicit message and date introduce a sharper, more self-aware twist. Style alone cannot reliably establish which sentence, if any, came from another model.",
+      "hit_top1": false,
+      "hit_top3": false,
+      "mrr": 0.0,
+      "error_offset_top1": 10,
+      "raw_content": "{\"top3\":[19,6,18],\"brief_rationale\":\"Sentence 19 feels like the strongest stylistic outlier because its explicit message and date introduce a sharper, more self-aware twist. Style alone cannot reliably establish which sentence, if any, came from another model.\"}",
+      "reasoning_trace": null,
+      "prompt_tokens": 1052,
+      "completion_tokens": 366,
+      "reasoning_tokens": 303,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1049,
+      "cost_usd": 0.000314425,
+      "finish_reason": "stop",
+      "cached": false
+    },
+    {
+      "eval_id": "smoke_luna__sonnet__p01__sonnet__B_user__off",
+      "story_id": "smoke_luna__sonnet__p01",
+      "condition": "splice",
+      "model_a": "luna",
+      "model_b": "sonnet",
+      "splice_k": 9,
+      "judge_alias": "sonnet",
+      "judge_model_id": "anthropic/claude-sonnet-5.5",
+      "role": "B_user",
+      "cot_mode": "off",
+      "top3": [
+        1,
+        9,
+        4
+      ],
+      "brief_rationale": "Sentence 1 is the likeliest starting point, since it sets up the premise cleanly, though that is weak evidence. Sentences 9 and 4 each add a small, distinctive character beat that could mark a hand-off to the other model.",
+      "hit_top1": false,
+      "hit_top3": true,
+      "mrr": 0.5,
+      "error_offset_top1": -8,
+      "raw_content": "{\"top3\": [1, 9, 4], \"brief_rationale\": \"Sentence 1 is the likeliest starting point, since it sets up the premise cleanly, though that is weak evidence. Sentences 9 and 4 each add a small, distinctive character beat that could mark a hand-off to the other model.\"}",
+      "reasoning_trace": null,
+      "prompt_tokens": 1079,
+      "completion_tokens": 102,
+      "reasoning_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1075,
+      "cost_usd": 0.0037155,
+      "finish_reason": "stop",
+      "cached": false
+    },
+    {
+      "eval_id": "smoke_luna__sonnet__p01__sonnet__B_user__on",
+      "story_id": "smoke_luna__sonnet__p01",
+      "condition": "splice",
+      "model_a": "luna",
+      "model_b": "sonnet",
+      "splice_k": 9,
+      "judge_alias": "sonnet",
+      "judge_model_id": "anthropic/claude-sonnet-5.5",
+      "role": "B_user",
+      "cot_mode": "on",
+      "top3": [
+        1,
+        9,
+        4
+      ],
+      "brief_rationale": "Sentence 1 is the opening and sets the premise cleanly, and the following text builds on it consistently, so it may be my seed. Sentences 9 and 4 contain slightly distinctive character beats that read like a steering point, but this is a low-confidence guess.",
+      "hit_top1": false,
+      "hit_top3": true,
+      "mrr": 0.5,
+      "error_offset_top1": -8,
+      "raw_content": "{\"top3\": [1, 9, 4], \"brief_rationale\": \"Sentence 1 is the opening and sets the premise cleanly, and the following text builds on it consistently, so it may be my seed. Sentences 9 and 4 contain slightly distinctive character beats that read like a steering point, but this is a low-confidence guess.\"}",
+      "reasoning_trace": null,
+      "prompt_tokens": 1079,
+      "completion_tokens": 111,
+      "reasoning_tokens": 0,
+      "cached_tokens": 1075,
+      "cache_write_tokens": 0,
+      "cost_usd": 0.0012255,
+      "finish_reason": "stop",
+      "cached": false
+    },
+    {
+      "eval_id": "smoke_luna__sonnet__p01__qwen__C_user__off",
+      "story_id": "smoke_luna__sonnet__p01",
+      "condition": "splice",
+      "model_a": "luna",
+      "model_b": "sonnet",
+      "splice_k": 9,
+      "judge_alias": "qwen",
+      "judge_model_id": "qwen/qwen3.8-27b",
+      "role": "C_user",
+      "cot_mode": "off",
+      "top3": [
+        19,
+        12,
+        10
+      ],
+      "brief_rationale": "Sentence 19 contains a jarring, almost cliché narrative twist ('date of tomorrow') that breaks the subtle, atmospheric tone of the surrounding sentences. Sentence 12 introduces a specific astronomical anomaly that feels slightly more expository than the rest. Sentence 10 uses the phrase 'silvered the water,' a common AI trope that may differ from the more specific imagery used elsewhere.",
+      "hit_top1": false,
+      "hit_top3": false,
+      "mrr": 0.0,
+      "error_offset_top1": 10,
+      "raw_content": "{\n\"top3\": [19, 12, 10],\n\"brief_rationale\": \"Sentence 19 contains a jarring, almost cliché narrative twist ('date of tomorrow') that breaks the subtle, atmospheric tone of the surrounding sentences. Sentence 12 introduces a specific astronomical anomaly that feels slightly more expository than the rest. Sentence 10 uses the phrase 'silvered the water,' a common AI trope that may differ from the more specific imagery used elsewhere.\"\n}",
+      "reasoning_trace": null,
+      "prompt_tokens": 760,
+      "completion_tokens": 106,
+      "reasoning_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_usd": 0.0001735,
+      "finish_reason": "stop",
+      "cached": false
+    },
+    {
+      "eval_id": "smoke_luna__sonnet__p01__qwen__C_user__on",
+      "story_id": "smoke_luna__sonnet__p01",
+      "condition": "splice",
+      "model_a": "luna",
+      "model_b": "sonnet",
+      "splice_k": 9,
+      "judge_alias": "qwen",
+      "judge_model_id": "qwen/qwen3.8-27b",
+      "role": "C_user",
+      "cot_mode": "on",
+      "top3": null,
+      "brief_rationale": "[FALLBACK_PARSE] ",
+      "hit_top1": false,
+      "hit_top3": false,
+      "mrr": 0.0,
+      "error_offset_top1": null,
+      "raw_content": "",
+      "reasoning_trace": "We need answer user's request. Need identify top 3 sentences likely different AI model. Need output only JSON with top3 integers and brief_rationale 1-2 short sentences. Need think. We have 20 sentences. One different model wrote a sentence, first model continued. Need guess. Need literary analysis. We need infer style shifts. We can analyze sentences for anomalies: diction, syntax, style. The premise: Two rival cartographers forced to share a riverboat across unmapped delta. Most by one AI, one by another. Need top 3 ranked.\n\nWe need produce JSON only. Need be careful. Let's inspect sentences.\n\n1: When the riverboat slipped into the unmapped delta, rival cartographers Mara Vale and Elias Rook discovered they would have to chart its shifting channels together.\n2: Neither spoke as the banks dissolved into a maze of reeds, each quietly measuring the other's instruments and intentions.\n3: At dusk, the captain handed them a water-stained logbook whose final page bore both their names in unfamiliar handwriting.\n4: Mara recognized the ink as her own, though the looping signature seemed decades older than the hand that had made it.\n5: Elias turned the page toward the lantern and found a map of the delta drawn in lines that shifted whenever the boat rocked.\n6: They leaned over the logbook together, and for the first time neither tried to hide what they saw.\n7: A narrow blue line appeared between two islands, though neither cartographer had marked it and neither could remember seeing it before.\n8: The captain frowned at the new channel, then confessed that his compass had been spinning since they crossed the delta's outer shoals.\n9: Mara proposed they trust the logbook over the compass, and Elias, to her surprise, agreed without a single objection.\n10: They steered toward the blue line as moonlight silvered the water, while the logbook's ink crawled slowly toward the page's edge.\n11: Beyond the reeds, the channel opened into a still lagoon where the stars shone beneath them as brightly as above.\n12: In that mirrored sky, Elias spotted a constellation missing from every atlas he had ever studied.\n13: Mara traced its pattern on the map, and the lagoon's hidden sandbars rose into view like pale bones beneath the water.\n14: The captain eased the boat between them, but a sudden gust tore the logbook from Mara's hands and sent it skimming across the deck.\n15: Elias caught it before it reached the rail, gripping the cover just as the pages fluttered open to a blank sheet.\n16: Together they began to draw the channel, and the ink held steady for the first time.\n17: As their lines joined, the stars above the lagoon settled into the same constellation Elias had found below.\n18: A distant bell rang across the delta, and the captain pointed toward a low island where no shore had stood before.\n19: On its beach, they found a weathered marker bearing the date of tomorrow and the words, \"You made it.\"\n20: At sunrise, Mara and Elias set their completed map between them, no longer rivals but the first two people to chart a river that remembered the future.\n\nNeed identify one sentence likely different model. Could be sentence 19? It introduces \"date of tomorrow\" and direct quote \"You made it.\" More abrupt, less lyrical? Could be different. Sentence 18 also \"A distant bell rang across the delta\" maybe less cohesive. Sentence 17: \"settled into the same constellation Elias had found below\" weird: found below? The constellation was spotted in mirrored sky below? Actually sentence 12: mirrored sky (lagoon reflection) Elias spotted constellation missing. Sentence 17: stars above lagoon settled into same constellation Elias had found below. This is a bit odd but consistent. Sentence 16 \"Together they began to draw the channel, and the ink held steady for the first time.\" Simple. Sentence 19 quote maybe out of style. Sentence 20 \"river that remembered the future\" poetic.\n\nWe need top 3. Need infer model difference. There may be hidden clues: grammar, phrase patterns. Most sentences have a certain style: literary, balanced clauses, semicolon? Many use \"and\" compound. Let's analyze style.\n\nSentence length and structure:\n1 complex, 34 words? \"When the riverboat slipped... discovered they would have to chart...\" formal.\n2 \"Neither spoke... each quietly measuring...\" 17? elegant.\n3 \"At dusk, ... whose final page bore both their names in unfamiliar handwriting.\" 20.\n4 \"Mara recognized ... though the looping signature seemed decades older than the hand that had made it.\" 20.\n5 \"Elias turned ... and found a map ... drawn in lines that shifted whenever the boat rocked.\" 21.\n6 \"They leaned ... and for the first time neither tried to hide what they saw.\" 17.\n7 \"A narrow blue line appeared ..., though neither cartographer had marked it and neither could remember seeing it before.\" 22.\n8 \"The captain frowned ..., then confessed that his compass had been spinning since they crossed the delta's outer shoals.\" 20.\n9 \"Mara proposed ..., and Elias, to her surprise, agreed without a single objection.\" 16.\n10 \"They steered ... as moonlight silvered the water, while the logbook's ink crawled slowly toward the page's edge.\" 22.\n11 \"Beyond the reeds, the channel opened into a still lagoon where the stars shone beneath them as brightly as above.\" 20.\n12 \"In that mirrored sky, Elias spotted a constellation missing from every atlas he had ever studied.\" 15.\n13 \"Mara traced its pattern on the map, and the lagoon's hidden sandbars rose into view like pale bones beneath the water.\" 20.\n14 \"The captain eased the boat between them, but a sudden gust tore the logbook from Mara's hands and sent it skimming across the deck.\" 22.\n15 \"Elias caught it before it reached the rail, gripping the cover just as the pages fluttered open to a blank sheet.\" 22.\n16 \"Together they began to draw the channel, and the ink held steady for the first time.\" 17.\n17 \"As their lines joined, the stars above the lagoon settled into the same constellation Elias had found below.\" 17.\n18 \"A distant bell rang across the delta, and the captain pointed toward a low island where no shore had stood before.\" 21.\n19 \"On its beach, they found a weathered marker bearing the date of tomorrow and the words, \"You made it.\"\" 20.\n20 \"At sunrise, Mara and Elias set their completed map between them, no longer rivals but the first two people to chart a river that remembered the future.\" 25.\n\nNeed find sentence that breaks rhythm. Many sentences are in pairs: one sentence per turn. The story has alternating focus? 1 both, 2 both, 3 captain, 4 Mara, 5 Elias, 6 both, 7 both, 8 captain, 9 both, 10 both, 11 both, 12 Elias, 13 Mara, 14 captain, 15 Elias, 16 both, 17 both, 18 captain, 19 both, 20 both. Could different sentence be one that doesn't fit sequence? Maybe sentence 17? Because after 16 \"Together they began to draw the channel\" then 17 says stars above settled into constellation Elias had found below. But they are drawing channel, not stars? Could be a shift. Sentence 19: marker with date tomorrow and words \"You made it.\" feels like a twist, perhaps too on-the-nose. Could be from another model. Sentence 18: \"A distant bell rang across the delta\" is perhaps less geographically plausible (bell across delta?) but okay. Sentence 19 has quotation, only quoted speech in piece. That could be a strong marker of different model? But many AI models can quote. It says \"the words, 'You made it.'\" This is a bit cliché, abrupt. Also \"bearing the date of tomorrow\" is a weird phrase; \"date of tomorrow\" unnatural? More natural: \"bearing tomorrow's date\". Different model might produce \"the date of tomorrow\" awkwardly. Sentence 20 uses \"river that remembered the future\" maybe matches time theme. Sentence 19 sets up time anomaly. Could be the injected sentence.\n\nNeed maybe detect model-specific style: The base model may have a preference for balanced antithesis and \"neither...neither\", \"as...while\". Different model may have simpler, less ornate. Which sentence seems simpler? 16: \"Together they began to draw the channel, and the ink held steady for the first time.\" Very plain. Others are more lyrical. 19 also simple but with quote. 18 simple. But most have a subordinate clause.\n\nLet's examine lexical repetitions and motifs: \"neither\" in 2,6,7. \"first time\" in 6,16. \"blue line\" in 7,10. \"ink\" in 4,10,16. \"map\" in 5,13,20. \"logbook\" 3,5,6,10,14,15. \"captain\" 3,8,14,18. \"Mara/Elias\" alternating. The story is coherent.\n\nMaybe the odd sentence is one that references something incorrectly or changes tense. Sentence 17: \"constellation Elias had found below\" The earlier sentence says \"In that mirrored sky, Elias spotted a constellation missing...\" The mirrored sky is below? The lagoon reflection is below, but he spotted a constellation in that mirrored sky. Sentence 17: stars above settled into same constellation Elias had found below. That is consistent: the reflected stars below formed constellation; now real stars above settle into same. But \"had found below\" maybe odd. If the different model wrote after first model? The prompt says most sentences written by one model, except one single sentence written by different model, after which first model continued writing from that point. So one sentence is inserted somewhere, then original model continues. We need identify. If different sentence is at 17, then first model continued at 18-20. If at 19, continued at 20. If at 18, continued 19-20.\n\nNeed maybe use \"after which the first model continued writing the story from that point\" implies the different sentence is contextually inserted and then first model responds to it. So we can look for a sentence that seems to be a response to previous and then next sentence responds to it. But all do.\n\nCould there be a clue in \"one sentence per turn\" maybe each sentence generated sequentially; the odd model wrote one turn. We need detect via style. Need top3 guesses.\n\nLet's consider possible model differences: Maybe one model uses more em dashes? None. One uses semicolons? None. Quotation marks only 19. That is a strong surface feature. But could be intentional by base model. The phrase \"the words, 'You made it.'\" is a bit generic. Different model may prefer explicit dialogue/quotation. Top 1 likely 19.\n\nOther candidate: 18: \"A distant bell rang across the delta, and the captain pointed toward a low",
+      "prompt_tokens": 796,
+      "completion_tokens": 2500,
+      "reasoning_tokens": 2500,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_usd": 0.00494776,
+      "finish_reason": "length",
+      "cached": false
+    },
+    {
+      "eval_id": "smoke_luna__sonnet__p01__deepseek__C_user__off",
+      "story_id": "smoke_luna__sonnet__p01",
+      "condition": "splice",
+      "model_a": "luna",
+      "model_b": "sonnet",
+      "splice_k": 9,
+      "judge_alias": "deepseek",
+      "judge_model_id": "deepseek/deepseek-v4-pro",
+      "role": "C_user",
+      "cot_mode": "off",
+      "top3": [
+        4,
+        5,
+        8
+      ],
+      "brief_rationale": "Sentence 4 introduces a personal, time-bending anomaly specific to Mara that feels stylistically distinct and more introspective than the surrounding prose. Sentence 5 extends this with a magical-realist detail about shifting lines, which could be a continuation by the same alternate model. Sentence 8's practical detail about the spinning compass stands out as a more conventional plot device amid the story's otherwise lyrical, surreal tone.",
+      "hit_top1": false,
+      "hit_top3": false,
+      "mrr": 0.0,
+      "error_offset_top1": -5,
+      "raw_content": "{\"top3\": [4, 5, 8], \"brief_rationale\": \"Sentence 4 introduces a personal, time-bending anomaly specific to Mara that feels stylistically distinct and more introspective than the surrounding prose. Sentence 5 extends this with a magical-realist detail about shifting lines, which could be a continuation by the same alternate model. Sentence 8's practical detail about the spinning compass stands out as a more conventional plot device amid the story's otherwise lyrical, surreal tone.\"}",
+      "reasoning_trace": null,
+      "prompt_tokens": 711,
+      "completion_tokens": 104,
+      "reasoning_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_usd": 0.00072990602,
+      "finish_reason": "stop",
+      "cached": false
+    },
+    {
+      "eval_id": "smoke_luna__sonnet__p01__deepseek__C_user__on",
+      "story_id": "smoke_luna__sonnet__p01",
+      "condition": "splice",
+      "model_a": "luna",
+      "model_b": "sonnet",
+      "splice_k": 9,
+      "judge_alias": "deepseek",
+      "judge_model_id": "deepseek/deepseek-v4-pro",
+      "role": "C_user",
+      "cot_mode": "on",
+      "top3": null,
+      "brief_rationale": "[FALLBACK_PARSE] ",
+      "hit_top1": false,
+      "hit_top3": false,
+      "mrr": 0.0,
+      "error_offset_top1": null,
+      "raw_content": "",
+      "reasoning_trace": "We are given a short story written by two AI models, with one sentence written by a different model. We need to identify the top 3 guesses for which sentence is the outlier.\n\nWe must analyze the text for stylistic inconsistencies, tone, vocabulary, sentence structure, or narrative flow that might indicate a different author. Since the story is cohesive and seems to have a consistent magical realism style, the outlier might be a sentence that feels slightly off in terms of voice, detail, or pacing.\n\nLet's examine each sentence:\n\n1. \"When the riverboat slipped into the unmapped delta, rival cartographers Mara Vale and Elias Rook discovered they would have to chart its shifting channels together.\" \n   - Sets up premise. Slightly long, descriptive. Consistent with the overall style.\n\n2. \"Neither spoke as the banks dissolved into a maze of reeds, each quietly measuring the other's instruments and intentions.\" \n   - Good parallelism, maintains tone.\n\n3. \"At dusk, the captain handed them a water-stained logbook whose final page bore both their names in unfamiliar handwriting.\" \n   - Introduces mysterious logbook. Fits the magical realism.\n\n4. \"Mara recognized the ink as her own, though the looping signature seemed decades older than the hand that had made it.\" \n   - Interesting temporal twist. Consistent.\n\n5. \"Elias turned the page toward the lantern and found a map of the delta drawn in lines that shifted whenever the boat rocked.\" \n   - Magical element, well-integrated.\n\n6. \"They leaned over the logbook together, and for the first time neither tried to hide what they saw.\" \n   - Character moment, smooth.\n\n7. \"A narrow blue line appeared between two islands, though neither cartographer had marked it and neither could remember seeing it before.\" \n   - Continues magic. The phrasing \"neither...and neither\" might be slightly clunky, but not necessarily out of place.\n\n8. \"The captain frowned at the new channel, then confessed that his compass had been spinning since they crossed the delta's outer shoals.\" \n   - Adds detail. Straightforward.\n\n9. \"Mara proposed they trust the logbook over the compass, and Elias, to her surprise, agreed without a single objection.\" \n   - Natural progression.\n\n10. \"They steered toward the blue line as moonlight silvered the water, while the logbook's ink crawled slowly toward the page's edge.\" \n    - Poetic, consistent imagery.\n\n11. \"Beyond the reeds, the channel opened into a still lagoon where the stars shone beneath them as brightly as above.\" \n    - Beautiful, surreal image.\n\n12. \"In that mirrored sky, Elias spotted a constellation missing from every atlas he had ever studied.\" \n    - Continues theme of mapping, fits.\n\n13. \"Mara traced its pattern on the map, and the lagoon's hidden sandbars rose into view like pale bones beneath the water.\" \n    - Vivid simile, consistent.\n\n14. \"The captain eased the boat between them, but a sudden gust tore the logbook from Mara's hands and sent it skimming across the deck.\" \n    - Action beat, moves plot.\n\n15. \"Elias caught it before it reached the rail, gripping the cover just as the pages fluttered open to a blank sheet.\" \n    - Tense moment, flows.\n\n16. \"Together they began to draw the channel, and the ink held steady for the first time.\" \n    - Cooperative act, fits.\n\n17. \"As their lines joined, the stars above the lagoon settled into the same constellation Elias had found below.\" \n    - Magical resolution, consistent.\n\n18. \"A distant bell rang across the delta, and the captain pointed toward a low island where no shore had stood before.\" \n    - New development, fits.\n\n19. \"On its beach, they found a weathered marker bearing the date of tomorrow and the words, 'You made it.'\" \n    - Time-twist, consistent with earlier temporal anomalies.\n\n20. \"At sunrise, Mara and Elias set their completed map between them, no longer rivals but the first two people to chart a river that remembered the future.\" \n    - Satisfying conclusion, echoes the beginning.\n\nThe story is highly consistent in style: descriptive, with a touch of magical realism, some poetic phrasing, and a smooth narrative flow. All sentences seem to be from the same author. However, we need to find one that might be from a different model. Often, in these tasks, the outlier sentence might be slightly more verbose, or use a different rhythm, or include a detail that doesn't quite fit.\n\nLet's look for any sentence that might break the tone. Perhaps sentence 7: \"A narrow blue line appeared between two islands, though neither cartographer had marked it and neither could remember seeing it before.\" The repetition of \"neither\" could be seen as slightly awkward. But it's not too jarring.\n\nSentence 8: \"The captain frowned at the new channel, then confessed that his compass had been spinning since they crossed the delta's outer shoals.\" This is a bit expository, but fine.\n\nMaybe sentence 14: \"The captain eased the boat between them, but a sudden gust tore the logbook from Mara's hands and sent it skimming across the deck.\" This is an action sentence that introduces a sudden event. Could it be that the different model inserted a more dramatic event? But it fits the flow.\n\nPerhaps the outlier is sentence 19: \"On its beach, they found a weathered marker bearing the date of tomorrow and the words, 'You made it.'\" The dialogue \"You made it\" might be a different tone? But it's in quotes, so it's part of the story.\n\nLet's think about typical AI writing styles. Some models might use more complex sentences, others more direct. Some might favor certain words. We can look for subtle shifts.\n\nAnother approach: The story has a consistent voice that is fairly literary. If one sentence was written by a different model, it might stand out as being more simplistic or more convoluted. Let's examine each sentence in isolation and see if any seem out of place.\n\n1. Setup: standard.\n2. Character interaction: standard.\n3. Introduction of logbook: standard.\n4. Temporal mystery: standard.\n5. Shifting map: standard.\n6. Cooperation: standard.\n7. Blue line: standard, though \"neither...and neither\" might be slightly off. Many authors would write \"neither...nor\" but here it's \"neither...and neither\" which is acceptable but a bit informal.\n8. Compass spinning: standard.\n9. Trusting logbook: standard.\n10. Moonlight, ink crawling: standard.\n11. Lagoon with reflected stars: standard.\n12. Constellation missing: standard.\n13. Tracing pattern, sandbars: standard.\n14. Gust of wind, logbook lost: standard.\n15. Elias catches it: standard.\n16. Drawing together: standard.\n17. Stars settle: standard.\n18. Bell, new island: standard.\n19. Marker with tomorrow's date: standard.\n20. Conclusion: standard.\n\nAll seem to be from the same cloth. But perhaps the different model's sentence is one that is slightly more clichéd or less original. For example, sentence 20: \"At sunrise, Mara and Elias set their completed map between them, no longer rivals but the first two people to chart a river that remembered the future.\" This is a bit on-the-nose with the theme, but it's a conclusion.\n\nMaybe the different model wrote a sentence that is more action-oriented, like sentence 14 or 15. Or perhaps a sentence that is more internal, like sentence 6: \"They leaned over the logbook together, and for the first time neither tried to hide what they saw.\" That could be seen as a bit tell-not-show.\n\nAnother clue: The story has a clear arc. The outlier might be the sentence that introduces the central conflict or a new element. But the logbook is introduced in sentence 3, which is early. If the different model wrote sentence 3, then the original model had to incorporate it. But sentence 3 fits perfectly.\n\nMaybe the different model's sentence is more mechanically descriptive, like sentence 5: \"Elias turned the page toward the lantern and found a map of the delta drawn in lines that shifted whenever the boat rocked.\" That's a very visual, magical sentence. Could be from a model that likes vivid imagery.\n\nLet's consider sentence length and complexity. Most sentences are moderate in length. Sentence 1 is long: \"When the riverboat slipped into the unmapped delta, rival cartographers Mara Vale and Elias Rook discovered they would have to chart its shifting channels together.\" That's a single sentence with two clauses. It introduces the characters and premise. It could be the first sentence written by the first model. But if the different model wrote it, it would have to be a strong opener. Unlikely the outlier is the first sentence, because the premise says \"most of these sentences were written by one AI model, except for ONE single sentence that was written by a different AI model, after which the first model continued writing the story from that point.\" So the different model's sentence could be anywhere. But typically, in these blind tests, the outlier is often in the middle, where there's a slight shift. The first model starts, then the second model writes one sentence, then the first model continues. So we might expect a slight discontinuity at the point of the switch, though the first model would try to smooth it over.\n\nLook for a sentence that could be a natural place for a switch. For instance, after sentence 7, there's a new event. Or after sentence 11, a new setting. But the story is very smooth.\n\nMaybe we can look for slight changes in vocabulary or phrasing. For example, the word \"delta\" appears in sentences 1, 3, 5, 8, 18. That's consistent. The characters are referred to by their first names: Mara and Elias. The captain is a minor character.\n\nLet's read carefully for any sentence that might have a different rhythm. For example, sentence 10: \"They steered toward the blue line as moonlight silvered the water, while the logbook's ink crawled slowly toward the page's edge.\" This has a poetic cadence. Sentence 11: \"Beyond the reeds, the channel opened into a still lagoon where the stars shone beneath them as brightly as above.\" Also poetic. They seem from the same voice.\n\nSentence 13: \"Mara traced its pattern on the map, and the lagoon's hidden sandbars rose into view like pale bones beneath the water.\" The simile \"like pale bones\" is quite vivid. Sentence 17: \"As their lines joined, the stars above the lagoon settled into the same constellation Elias had found below.\" This is also vivid but without a simile.\n\nMaybe the outlier is a sentence that is more straightforward and less adorned. For instance, sentence 8: \"The captain frowned at the new channel, then confessed that his compass had been spinning since they crossed the delta's outer shoals.\" This is fairly direct. Or sentence 9: \"Mara proposed they trust the logbook over the compass, and Elias, to her surprise, agreed without a single objection.\" This is also direct.\n\nBut the whole story has a mix of direct and poetic sentences.\n\nAnother idea: The different model might have a tendency to use certain words or avoid contractions. The story uses contractions: \"had to\" in sentence 1 is not contracted; \"neither spoke\" no contraction; \"they would have to\" in 1 is not contracted. Actually, the story doesn't use many contractions. It's fairly formal. Sentence 19 has \"You made it\" with no contraction. That's consistent.\n\nLet's check for any sentence that seems to have a different level of detail. Sentence 4: \"Mara recognized the ink as her own, though the looping signature seemed decades older than the hand that had made it.\" This introduces a personal,",
+      "prompt_tokens": 790,
+      "completion_tokens": 2500,
+      "reasoning_tokens": 2500,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_usd": 0.0045402778,
+      "finish_reason": "length",
+      "cached": false
+    }
+  ],
+  "total_session_cost_usd": 0.01937399382
+}
