@@ -65,7 +65,7 @@ class OpenRouterClient:
         self,
         cache_dir: Path | None = None,
         timeout: float = 90.0,
-        max_retries: int = 5,
+        max_retries: int = 8,
     ) -> None:
         self.api_key = get_project_key("OPENROUTER_API_KEY")
         self.cache_dir = cache_dir or (PROJECT_ROOT / "data" / "cache" / "openrouter")
@@ -97,6 +97,7 @@ class OpenRouterClient:
         cache_breakpoint_idx: int | None = None,
         cache_salt: str | None = None,
         use_cache: bool = True,
+        require_non_empty: bool = True,
     ) -> ChatResult:
         req_messages = (
             _apply_anthropic_cache_control(messages, cache_breakpoint_idx)
@@ -123,9 +124,11 @@ class OpenRouterClient:
 
         if use_cache and cpath.exists():
             raw = json.loads(cpath.read_text(encoding="utf-8"))
-            with self._lock:
-                self.cache_hits += 1
-            return self._parse_response(raw, cached=True)
+            parsed = self._parse_response(raw, cached=True)
+            if (not require_non_empty) or parsed.content:
+                with self._lock:
+                    self.cache_hits += 1
+                return parsed
 
         body = json.dumps(payload).encode("utf-8")
         headers = {
@@ -144,15 +147,19 @@ class OpenRouterClient:
                     raw = json.loads(resp.read().decode("utf-8"))
                 if "error" in raw:
                     raise RuntimeError(f"OpenRouter API error: {raw['error']}")
+                res = self._parse_response(raw, cached=False)
+                with self._lock:
+                    self.total_calls += 1
+                    self.total_cost_usd += res.cost_usd
+                if require_non_empty and not res.content:
+                    raise RuntimeError(
+                        f"Empty content from {model} (provider={raw.get('provider')}, finish={res.finish_reason})"
+                    )
                 if use_cache:
                     cpath.parent.mkdir(parents=True, exist_ok=True)
                     tmp = cpath.with_suffix(".tmp")
                     tmp.write_text(json.dumps(raw, ensure_ascii=False), encoding="utf-8")
                     tmp.replace(cpath)
-                res = self._parse_response(raw, cached=False)
-                with self._lock:
-                    self.total_calls += 1
-                    self.total_cost_usd += res.cost_usd
                 return res
             except urllib.error.HTTPError as e:
                 err_body = ""
