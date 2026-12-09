@@ -1,7 +1,31 @@
+# Secrets & local environment
 .env
 .env.*
-__pycache__/
-*.pyc
-.pytest_cache/
+!.env.example
+
+# Raw datasets, API caches, and HF staging exports (hosted on HuggingFace)
 data/
+*.jsonl
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Logs, notebooks, and OS/IDE noise
 *.log
+*.tmp
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
