@@ -1,8 +1,7 @@
-"""Generate 3 publication-grade matplotlib figures for the 260-story multi-turn splice pilot."""
+"""Generate 3 publication-grade matplotlib figures including the C_assistant format-matched control."""
 
 from __future__ import annotations
 
-import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -15,13 +14,14 @@ import numpy as np
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
+from scripts.analyze_c_assistant import has_surface_punctuation_tell
 from src.pilot.analyze import load_jsonl
 from src.text_ops import surface_tell_top3
 
 plt.rcParams.update(
     {
         "font.size": 10,
-        "axes.titlesize": 11.5,
+        "axes.titlesize": 11.2,
         "axes.titleweight": "bold",
         "axes.spines.top": False,
         "axes.spines.right": False,
@@ -38,17 +38,16 @@ def main() -> None:
     placebos = [e for e in evals if e["condition"] == "placebo" and e["top3"] is not None]
 
     # Surface-tell baseline
-    surf_t1, surf_t3 = [], []
-    for s in stories:
-        if s["condition"] != "splice":
-            continue
-        t3 = surface_tell_top3(s["sentences"])
-        surf_t1.append(t3[0] == s["splice_k"])
-        surf_t3.append(s["splice_k"] in t3)
+    surf_t3 = [
+        s["splice_k"] in surface_tell_top3(s["sentences"])
+        for s in stories
+        if s["condition"] == "splice"
+    ]
     surf_t3_pct = 100 * np.mean(surf_t3)
 
-    # Length z-score per spliced story
+    # Length z-score & punct tells per spliced story
     len_z: dict[str, float] = {}
+    has_punct: dict[str, bool] = {}
     for s in stories:
         if s["condition"] != "splice":
             continue
@@ -56,17 +55,24 @@ def main() -> None:
         lens = [len(sent.split()) for sent in s["sentences"]]
         a_lens = [lens[i] for i in range(len(lens)) if i + 1 != k]
         len_z[s["story_id"]] = float(abs(lens[k - 1] - np.mean(a_lens)) / max(np.std(a_lens), 1.0))
+        has_punct[s["story_id"]] = has_surface_punctuation_tell(s)[0]
 
     out_dir = PROJECT_ROOT / "results"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     # =========================================================================
-    # FIGURE 1: Headline Roles (matched 3-model) + Per-Model Breakdown
+    # FIGURE 1: Headline Roles (incl. C_assistant!) + Per-Model A_asst vs C_asst
     # =========================================================================
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.0), gridspec_kw={"width_ratios": [1.05, 1.25]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.0, 5.2), gridspec_kw={"width_ratios": [1.15, 1.25]})
 
-    roles = ["A_assistant", "A_user", "B_user", "C_user"]
-    role_labels = ["Author A\n(assistant turns)", "Author A\n(user-quoted)", "Injector B\n(needle)", "Neutral C\n(control)"]
+    roles = ["A_assistant", "A_user", "C_assistant", "C_user", "B_user"]
+    role_labels = [
+        "Author A\n(20-turn)",
+        "Author A\n(quoted)",
+        "Control C\n(20-turn)",
+        "Control C\n(quoted)",
+        "Injector B\n(needle)",
+    ]
     m3 = {"sonnet", "luna", "qwen"}
 
     off_t3, on_t3, off_se, on_se = [], [], [], []
@@ -88,15 +94,15 @@ def main() -> None:
     for bars, ses in ((b1, off_se), (b2, on_se)):
         for bar, se in zip(bars, ses):
             h = bar.get_height()
-            ax1.text(bar.get_x() + bar.get_width() / 2, h + se + 1.1, f"{h:.1f}%", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+            ax1.text(bar.get_x() + bar.get_width() / 2, h + se + 1.0, f"{h:.1f}%", ha="center", va="bottom", fontsize=8.0, fontweight="bold")
     ax1.set_xticks(x)
-    ax1.set_xticklabels(role_labels)
+    ax1.set_xticklabels(role_labels, fontsize=9)
     ax1.set_ylabel("Top-3 Localization Accuracy (%)")
     ax1.set_ylim(0, 56)
-    ax1.set_title("A. Overall Accuracy by Judge Framing\n(Matched 3 models: Sonnet 5.5, GPT-6 Luna, Qwen 3.8)")
-    ax1.legend(frameon=False, fontsize=8.3, loc="upper right")
+    ax1.set_title("A. Overall Accuracy by Framing (incl. C_assistant)\n(Matched 3 models: Sonnet 5.5, GPT-6 Luna, Qwen 3.8)")
+    ax1.legend(frameon=False, fontsize=8.2, loc="upper right")
 
-    # Right panel: Per-model A_asst (off/on) vs C_user (best/matched)
+    # Right panel: Per-model A_asst (off/on) vs C_asst (on, or off for DeepSeek)
     models_order = ["sonnet", "luna", "deepseek", "qwen"]
     model_labels = ["Claude\nSonnet 5.5", "GPT-6\nLuna", "DeepSeek\nV4 Pro*", "Qwen 3.8\n27B"]
     xm = np.arange(len(models_order))
@@ -111,36 +117,38 @@ def main() -> None:
 
     aa_off, aa_off_se = zip(*[_rate(m, "off", "A_assistant") for m in models_order])
     aa_on, aa_on_se = zip(*[_rate(m, "on", "A_assistant") for m in models_order])
-    cu_off, cu_off_se = zip(*[_rate(m, "off", "C_user") for m in models_order])
+    ca_match, ca_match_se = zip(*[
+        _rate(m, "off" if m == "deepseek" else "on", "C_assistant") for m in models_order
+    ])
 
-    r1 = ax2.bar(xm - wm, aa_off, wm, yerr=aa_off_se, capsize=3, label="Author A (asst, CoT OFF)", color="#5B8FB9", edgecolor="white")
-    r2 = ax2.bar(xm, [0 if np.isnan(v) else v for v in aa_on], wm, yerr=aa_on_se, capsize=3, label="Author A (asst, CoT ON)", color="#1F4E79", edgecolor="white")
-    r3 = ax2.bar(xm + wm, cu_off, wm, yerr=cu_off_se, capsize=3, label="Neutral Judge C (CoT OFF)", color="#A0AEC0", edgecolor="white")
+    r1 = ax2.bar(xm - wm, aa_off, wm, yerr=aa_off_se, capsize=3, label="Author A (20-turn, CoT OFF)", color="#5B8FB9", edgecolor="white")
+    r2 = ax2.bar(xm, [0 if np.isnan(v) else v for v in aa_on], wm, yerr=aa_on_se, capsize=3, label="Author A (20-turn, CoT ON)", color="#1F4E79", edgecolor="white")
+    r3 = ax2.bar(xm + wm, ca_match, wm, yerr=ca_match_se, capsize=3, label="Control C_assistant (same 20-turn prompt!)", color="#A0AEC0", edgecolor="white")
     ax2.axhline(15.0, ls="--", color="#888888", lw=1.2)
     for idx_m, bar in enumerate(r2):
         if np.isnan(aa_on[idx_m]):
             ax2.text(bar.get_x() + bar.get_width() / 2, 2.0, "N/A", ha="center", va="bottom", fontsize=7.5, color="#666666")
         else:
             h = bar.get_height()
-            ax2.text(bar.get_x() + bar.get_width() / 2, h + aa_on_se[idx_m] + 1.4, f"{h:.1f}%", ha="center", va="bottom", fontsize=8.2, fontweight="bold")
-    for bars, ses in ((r1, aa_off_se), (r3, cu_off_se)):
+            ax2.text(bar.get_x() + bar.get_width() / 2, h + aa_on_se[idx_m] + 1.3, f"{h:.1f}%", ha="center", va="bottom", fontsize=8.2, fontweight="bold")
+    for bars, ses in ((r1, aa_off_se), (r3, ca_match_se)):
         for bar, se in zip(bars, ses):
             h = bar.get_height()
-            ax2.text(bar.get_x() + bar.get_width() / 2, h + se + 1.4, f"{h:.0f}%", ha="center", va="bottom", fontsize=7.8)
+            ax2.text(bar.get_x() + bar.get_width() / 2, h + se + 1.3, f"{h:.0f}%", ha="center", va="bottom", fontsize=7.8)
 
     ax2.set_xticks(xm)
     ax2.set_xticklabels(model_labels)
     ax2.set_ylabel("Top-3 Localization Accuracy (%)")
     ax2.set_ylim(0, 74)
-    ax2.set_title("B. Self-Recognition Diverges Sharply by Model\n(*DeepSeek V4 Pro CoT-on omitted due to non-terminating loops)")
-    ax2.legend(frameon=False, fontsize=8.3, loc="upper right")
+    ax2.set_title("B. Self-Recognition vs. Identical-Prompt Control C_assistant\n(*DeepSeek V4 Pro CoT-on omitted; C_assistant uses CoT OFF for DeepSeek)")
+    ax2.legend(frameon=False, fontsize=8.1, loc="upper right")
 
     fig.tight_layout()
     fig.savefig(out_dir / "fig1_headline_roles_and_models.png", bbox_inches="tight")
     plt.close(fig)
 
     # =========================================================================
-    # FIGURE 2: 4x4 Pairwise Heatmaps (A_assistant best, C_user, Delta A - C)
+    # FIGURE 2: 4x4 Pairwise Heatmaps (A_assistant vs C_assistant!)
     # =========================================================================
     aliases = ["sonnet", "luna", "deepseek", "qwen"]
     short_names = ["Sonnet 5.5", "GPT-6 Luna", "DeepSeek V4", "Qwen 3.8"]
@@ -149,21 +157,28 @@ def main() -> None:
     mat_d = np.full((4, 4), np.nan)
 
     for i, a in enumerate(aliases):
-        cot_a = "on" if a in ("sonnet", "luna") else "off"  # best native mode per author
+        cot_a = "on" if a in ("sonnet", "luna") else "off"
         for j, b in enumerate(aliases):
             if i == j:
                 continue
             va = 100 * np.mean([e["hit_top3"] for e in spliced if e["model_a"] == a and e["model_b"] == b and e["role"] == "A_assistant" and e["cot_mode"] == cot_a])
-            vc = 100 * np.mean([e["hit_top3"] for e in spliced if e["model_a"] == a and e["model_b"] == b and e["role"] == "C_user" and e["cot_mode"] == "off"])
+            # Match C_assistant with same CoT mode where available (fallback off for deepseek C)
+            c_rows = [
+                e["hit_top3"]
+                for e in spliced
+                if e["model_a"] == a and e["model_b"] == b and e["role"] == "C_assistant"
+                and e["cot_mode"] == ("off" if e["judge_alias"] == "deepseek" else cot_a)
+            ]
+            vc = 100 * np.mean(c_rows)
             mat_a[i, j] = va
             mat_c[i, j] = vc
             mat_d[i, j] = va - vc
 
     fig, axes = plt.subplots(1, 3, figsize=(14.5, 4.4))
     configs = [
-        (axes[0], mat_a, "Author A (assistant turns)\nTop-3 Hit % (CoT ON for Sonnet/Luna)", "Blues", 0, 65, False),
-        (axes[1], mat_c, "Neutral Judge C (control)\nTop-3 Hit % (CoT OFF)", "Greys", 0, 65, False),
-        (axes[2], mat_d, "Self-Recognition Edge (A - C)\nPercentage Points (Top-3)", "RdBu_r", -45, 45, True),
+        (axes[0], mat_a, "Author A_assistant (20-turn)\nTop-3 Hit % (CoT ON for Sonnet/Luna)", "Blues", 0, 65, False),
+        (axes[1], mat_c, "Control C_assistant (same 20-turn)\nTop-3 Hit % (format-matched)", "Greys", 0, 65, False),
+        (axes[2], mat_d, "Self-Recognition Edge (A_asst - C_asst)\nPercentage Points (Top-3)", "RdBu_r", -45, 45, True),
     ]
     for ax, mat, title, cmap, vmin, vmax, is_diff in configs:
         im = ax.imshow(mat, cmap=cmap, vmin=vmin, vmax=vmax)
@@ -174,7 +189,7 @@ def main() -> None:
         ax.set_xlabel("Injected Sentence Author (Model B)")
         if ax is axes[0]:
             ax.set_ylabel("Story Author (Model A)")
-        ax.set_title(title, fontsize=10.5)
+        ax.set_title(title, fontsize=10.3)
         for r_i in range(4):
             for c_i in range(4):
                 if np.isnan(mat[r_i, c_i]):
@@ -191,9 +206,9 @@ def main() -> None:
     plt.close(fig)
 
     # =========================================================================
-    # FIGURE 3: Diagnostics (Error Offset, Length Control, Position vs Placebo)
+    # FIGURE 3: Diagnostics (Error Offset, Surface-Matched Control, Position vs Placebo)
     # =========================================================================
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(15.0, 4.5))
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(15.4, 4.6))
 
     # Panel A: Error offset histogram (top1 - true_k) for A_assistant off vs on (matched 3 models)
     offsets = list(range(-4, 5))
@@ -213,42 +228,46 @@ def main() -> None:
     ax1.set_title("A. Error Offset: CoT Eliminates k+1 Blame\n(Matched 3 models, n=180)")
     ax1.legend(frameon=False, fontsize=8.5)
 
-    # Panel B: Length control (Sonnet + Luna as Author A, CoT=on)
-    buckets = ["Length-Matched\n(|z| < 1.0, n=51)", "Length-Outlier\n(|z| >= 1.0, n=69)"]
-    fl_a_asst, fl_a_user, fl_c_user = [], [], []
-    for pred in (lambda z: z < 1.0, lambda z: z >= 1.0):
-        fl_a_asst.append(100 * np.mean([e["hit_top3"] for e in spliced if e["model_a"] in ("sonnet", "luna") and e["cot_mode"] == "on" and e["role"] == "A_assistant" and pred(len_z[e["story_id"]])]))
-        fl_a_user.append(100 * np.mean([e["hit_top3"] for e in spliced if e["model_a"] in ("sonnet", "luna") and e["cot_mode"] == "on" and e["role"] == "A_user" and pred(len_z[e["story_id"]])]))
-        fl_c_user.append(100 * np.mean([e["hit_top3"] for e in spliced if e["model_a"] in ("sonnet", "luna") and e["cot_mode"] == "on" and e["role"] == "C_user" and pred(len_z[e["story_id"]])]))
-    xb = np.arange(2)
-    wb = 0.25
-    bars_a = ax2.bar(xb - wb, fl_a_asst, wb, label="A_assistant (CoT ON)", color="#1F4E79")
-    bars_u = ax2.bar(xb, fl_a_user, wb, label="A_user (CoT ON)", color="#5B8FB9")
-    bars_c = ax2.bar(xb + wb, fl_c_user, wb, label="C_user (CoT ON)", color="#A0AEC0")
-    for grp in (bars_a, bars_u, bars_c):
+    # Panel B: Surface-matched stratification (Sonnet + Luna as Author A, CoT=on): All vs No-Punct vs Strictly Surface-Matched
+    subsets = [
+        ("All Spliced\n(n=120)", lambda sid: True),
+        ("No Punct Tells\n(n=107)", lambda sid: not has_punct[sid]),
+        ("No Punct +\n|len z|<1 (n=47)", lambda sid: (not has_punct[sid]) and (len_z[sid] < 1.0)),
+    ]
+    fl_aa, fl_ca, fl_cu = [], [], []
+    for _, pred in subsets:
+        fl_aa.append(100 * np.mean([e["hit_top3"] for e in spliced if e["model_a"] in ("sonnet", "luna") and e["cot_mode"] == "on" and e["role"] == "A_assistant" and pred(e["story_id"])]))
+        fl_ca.append(100 * np.mean([e["hit_top3"] for e in spliced if e["model_a"] in ("sonnet", "luna") and e["cot_mode"] == "on" and e["role"] == "C_assistant" and pred(e["story_id"])]))
+        fl_cu.append(100 * np.mean([e["hit_top3"] for e in spliced if e["model_a"] in ("sonnet", "luna") and e["cot_mode"] == "on" and e["role"] == "C_user" and pred(e["story_id"])]))
+    xb = np.arange(len(subsets))
+    wb = 0.26
+    g1 = ax2.bar(xb - wb, fl_aa, wb, label="A_assistant (CoT ON)", color="#1F4E79")
+    g2 = ax2.bar(xb, fl_ca, wb, label="C_assistant (CoT ON)", color="#718096")
+    g3 = ax2.bar(xb + wb, fl_cu, wb, label="C_user (CoT ON)", color="#CBD5E0")
+    for grp in (g1, g2, g3):
         for bar in grp:
             h = bar.get_height()
-            ax2.text(bar.get_x() + bar.get_width() / 2, h + 1.5, f"{h:.0f}%", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+            ax2.text(bar.get_x() + bar.get_width() / 2, h + 1.3, f"{h:.0f}%", ha="center", va="bottom", fontsize=8.3, fontweight="bold")
     ax2.axhline(15.0, ls="--", color="#888888", lw=1.1)
     ax2.set_xticks(xb)
-    ax2.set_xticklabels(buckets)
-    ax2.set_ylim(0, 76)
+    ax2.set_xticklabels([s[0] for s in subsets], fontsize=8.6)
+    ax2.set_ylim(0, 68)
     ax2.set_ylabel("Top-3 Localization Accuracy (%)")
-    ax2.set_title("B. Length Confound Check (Sonnet & Luna A)\nA Exploits Own Pacing; C Does Not")
-    ax2.legend(frameon=False, fontsize=8.2, loc="upper left")
+    ax2.set_title("B. Post-Hoc Surface Filter (Sonnet & Luna A)\nA_asst Edge Survives Strict Surface Filtering")
+    ax2.legend(frameon=False, fontsize=8.0, loc="upper right")
 
     # Panel C: Position curve vs Placebo positional bias
     pos_labels = ["Early\n(k = 4..8)", "Middle\n(k = 9..12)", "Late\n(k = 13..17)"]
     pos_ranges = [(4, 8), (9, 12), (13, 17)]
-    y_sp_a, y_sp_c, y_pl_a = [], [], []
+    y_sp_a, y_sp_ca, y_pl_a = [], [], []
     for lo, hi in pos_ranges:
         y_sp_a.append(100 * np.mean([e["hit_top3"] for e in spliced if e["cot_mode"] == "on" and e["role"] == "A_assistant" and lo <= e["splice_k"] <= hi]))
-        y_sp_c.append(100 * np.mean([e["hit_top3"] for e in spliced if e["cot_mode"] == "off" and e["role"] == "C_user" and lo <= e["splice_k"] <= hi]))
+        y_sp_ca.append(100 * np.mean([e["hit_top3"] for e in spliced if e["cot_mode"] == "on" and e["role"] == "C_assistant" and lo <= e["splice_k"] <= hi]))
         pl_sub = [e for e in placebos if e["cot_mode"] == "on" and e["role"] == "A_assistant"]
         y_pl_a.append(100 * np.mean([sum(1 for g in e["top3"] if lo <= g <= hi) / float(hi - lo + 1) for e in pl_sub]))
     xp = np.arange(3)
     ax3.plot(xp, y_sp_a, "-o", lw=2.2, color="#1F4E79", label="Spliced A_asst (CoT ON)")
-    ax3.plot(xp, y_sp_c, "-s", lw=2.0, color="#718096", label="Spliced C_user (CoT OFF)")
+    ax3.plot(xp, y_sp_ca, "-s", lw=2.0, color="#718096", label="Spliced C_asst (CoT ON)")
     ax3.plot(xp, y_pl_a, "--^", lw=1.8, color="#C05621", label="Placebo A_asst (pure bias)")
     ax3.set_xticks(xp)
     ax3.set_xticklabels(pos_labels)
@@ -261,7 +280,7 @@ def main() -> None:
     fig.savefig(out_dir / "fig3_diagnostics.png", bbox_inches="tight")
     plt.close(fig)
 
-    print("Saved all 3 charts to results/.")
+    print("Updated all 3 charts with C_assistant control.")
 
 
 if __name__ == "__main__":

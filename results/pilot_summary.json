@@ -44,6 +44,14 @@
       "top1_offset_plus1_rate": 0.08333333333333333,
       "top1_offset_minus1_rate": 0.05
     },
+    "off__C_assistant": {
+      "n": 480,
+      "top1": 0.10833333333333334,
+      "top3": 0.26458333333333334,
+      "mrr": 0.175,
+      "top1_offset_plus1_rate": 0.06458333333333334,
+      "top1_offset_minus1_rate": 0.05625
+    },
     "off__C_user": {
       "n": 480,
       "top1": 0.1125,
@@ -75,6 +83,14 @@
       "mrr": 0.17222222222222222,
       "top1_offset_plus1_rate": 0.05555555555555555,
       "top1_offset_minus1_rate": 0.06666666666666667
+    },
+    "on__C_assistant": {
+      "n": 360,
+      "top1": 0.125,
+      "top3": 0.29444444444444445,
+      "mrr": 0.199537037037037,
+      "top1_offset_plus1_rate": 0.04722222222222222,
+      "top1_offset_minus1_rate": 0.05277777777777778
     },
     "on__C_user": {
       "n": 360,
