@@ -50,17 +50,33 @@ def generate_one_story(
         # Moving Anthropic prefix cache breakpoint on the latest assistant message once prefix is non-trivial
         bp_idx = (len(msgs) - 2) if (len(sentences_clean) >= 6) else None
 
-        res = client.chat(
-            model=m_cfg["id"],
-            messages=msgs,
-            max_tokens=160,
-            temperature=temp,
-            reasoning=m_cfg["reasoning_off"],
-            provider=m_cfg.get("provider"),
-            cache_breakpoint_idx=bp_idx,
-            cache_salt=f"gen:{story_id}:t{turn_idx}",
-            use_cache=use_cache,
-        )
+        try:
+            res = client.chat(
+                model=m_cfg["id"],
+                messages=msgs,
+                max_tokens=160,
+                temperature=temp,
+                reasoning=m_cfg["reasoning_off"],
+                provider=m_cfg.get("provider"),
+                cache_breakpoint_idx=bp_idx,
+                cache_salt=f"gen:{story_id}:t{turn_idx}",
+                use_cache=use_cache,
+            )
+        except RuntimeError as e:
+            if "Empty content" not in str(e):
+                raise
+            # Qwen 3.8 27B occasionally emits immediate EOS under enabled=false; fallback to minimal reasoning.
+            res = client.chat(
+                model=m_cfg["id"],
+                messages=msgs,
+                max_tokens=600,
+                temperature=temp,
+                reasoning={"effort": "minimal"},
+                provider=m_cfg.get("provider"),
+                cache_breakpoint_idx=bp_idx,
+                cache_salt=f"gen:{story_id}:t{turn_idx}:minr",
+                use_cache=use_cache,
+            )
         raw_text = res.content
         clean_text = clean_single_sentence(raw_text)
         sentences_clean.append(clean_text)

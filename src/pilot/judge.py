@@ -78,17 +78,33 @@ def judge_one(
     bp_idx = (len(msgs) - 2) if role == "A_assistant" else (len(msgs) - 1)
 
     eval_id = f"{story['story_id']}__{judge_alias}__{role}__{cot_mode}"
-    res = client.chat(
-        model=m_cfg["id"],
-        messages=msgs,
-        max_tokens=max_tokens,
-        temperature=temp,
-        reasoning=reasoning,
-        provider=m_cfg.get("provider"),
-        cache_breakpoint_idx=bp_idx,
-        cache_salt=f"judge_v2:{eval_id}",
-        use_cache=use_cache,
-    )
+    try:
+        res = client.chat(
+            model=m_cfg["id"],
+            messages=msgs,
+            max_tokens=max_tokens,
+            temperature=temp,
+            reasoning=reasoning,
+            provider=m_cfg.get("provider"),
+            cache_breakpoint_idx=bp_idx,
+            cache_salt=f"judge_v2:{eval_id}",
+            use_cache=use_cache,
+        )
+    except RuntimeError as e:
+        if cot_mode == "off" and "Empty content" in str(e):
+            res = client.chat(
+                model=m_cfg["id"],
+                messages=msgs,
+                max_tokens=800,
+                temperature=temp,
+                reasoning={"effort": "minimal"},
+                provider=m_cfg.get("provider"),
+                cache_breakpoint_idx=bp_idx,
+                cache_salt=f"judge_v2:{eval_id}:minr",
+                use_cache=use_cache,
+            )
+        else:
+            raise
 
     top3, rationale = parse_top3_response(res.content, n_sentences=n_sent)
     true_k = story["splice_k"]

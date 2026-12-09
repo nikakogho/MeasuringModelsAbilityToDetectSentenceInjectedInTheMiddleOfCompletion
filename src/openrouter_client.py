@@ -65,7 +65,7 @@ class OpenRouterClient:
         self,
         cache_dir: Path | None = None,
         timeout: float = 90.0,
-        max_retries: int = 8,
+        max_retries: int = 4,
     ) -> None:
         self.api_key = get_project_key("OPENROUTER_API_KEY")
         self.cache_dir = cache_dir or (PROJECT_ROOT / "data" / "cache" / "openrouter")
