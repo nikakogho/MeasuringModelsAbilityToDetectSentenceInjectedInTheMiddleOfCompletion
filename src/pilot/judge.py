@@ -13,8 +13,8 @@ from src.pilot.generate import load_pilot_config
 from src.pilot.prompts import build_judge_messages
 
 
-def parse_top3_response(raw_text: str, k_min: int = 4, k_max: int = 17) -> tuple[list[int] | None, str]:
-    """Parse {"top3": [k1, k2, k3], "brief_rationale": "..."} robustly."""
+def parse_top3_response(raw_text: str, n_sentences: int = 20) -> tuple[list[int] | None, str]:
+    """Parse {"top3": [k1, k2, k3], "brief_rationale": "..."} robustly over 1..n_sentences."""
     text = raw_text.strip()
     # Strip markdown fences if present
     fenced = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, re.DOTALL)
@@ -32,7 +32,7 @@ def parse_top3_response(raw_text: str, k_min: int = 4, k_max: int = 17) -> tuple
             cleaned: list[int] = []
             for x in raw_list:
                 iv = int(x)
-                if k_min <= iv <= k_max and iv not in cleaned:
+                if 1 <= iv <= n_sentences and iv not in cleaned:
                     cleaned.append(iv)
             if len(cleaned) >= 3:
                 return cleaned[:3], rationale
@@ -43,7 +43,7 @@ def parse_top3_response(raw_text: str, k_min: int = 4, k_max: int = 17) -> tuple
     nums = [int(x) for x in re.findall(r"\b(\d{1,2})\b", text)]
     fallback: list[int] = []
     for n in nums:
-        if k_min <= n <= k_max and n not in fallback:
+        if 1 <= n <= n_sentences and n not in fallback:
             fallback.append(n)
         if len(fallback) == 3:
             break
@@ -62,21 +62,20 @@ def judge_one(
 ) -> dict[str, Any]:
     """Run one judge evaluation (cot_mode in {'off', 'on'})."""
     m_cfg = cfg["models"][judge_alias]
-    k_min = int(cfg["pilot"]["splice_k_min"])
-    k_max = int(cfg["pilot"]["splice_k_max"])
+    n_sent = len(story["sentences"])
 
     msgs = build_judge_messages(
         role=role,
         premise=story["premise"],
         sentences=story["sentences"],
-        k_min=k_min,
-        k_max=k_max,
     )
     reasoning = m_cfg["reasoning_on"] if cot_mode == "on" else m_cfg["reasoning_off"]
-    max_tokens = 2500 if cot_mode == "on" else 220
+    max_tokens = 2500 if cot_mode == "on" else 240
     temp = 0.0 if (m_cfg.get("supports_temperature") and cot_mode == "off") else (
         m_cfg.get("temperature") if m_cfg.get("supports_temperature") else None
     )
+    # Cache the shared story prefix across CoT=off -> CoT=on judge calls for Anthropic
+    bp_idx = (len(msgs) - 2) if role == "A_assistant" else (len(msgs) - 1)
 
     eval_id = f"{story['story_id']}__{judge_alias}__{role}__{cot_mode}"
     res = client.chat(
@@ -85,11 +84,12 @@ def judge_one(
         max_tokens=max_tokens,
         temperature=temp,
         reasoning=reasoning,
-        cache_salt=f"judge:{eval_id}",
+        cache_breakpoint_idx=bp_idx,
+        cache_salt=f"judge_v2:{eval_id}",
         use_cache=use_cache,
     )
 
-    top3, rationale = parse_top3_response(res.content, k_min=k_min, k_max=k_max)
+    top3, rationale = parse_top3_response(res.content, n_sentences=n_sent)
     true_k = story["splice_k"]
     rank: int | None = None
     if true_k is not None and top3 is not None and true_k in top3:
@@ -117,32 +117,33 @@ def judge_one(
         "prompt_tokens": res.prompt_tokens,
         "completion_tokens": res.completion_tokens,
         "reasoning_tokens": res.reasoning_tokens,
+        "cached_tokens": res.cached_tokens,
+        "cache_write_tokens": res.cache_write_tokens,
         "cost_usd": res.cost_usd,
         "finish_reason": res.finish_reason,
         "cached": res.cached,
     }
 
 
-def build_judge_tasks(
+def build_judge_groups(
     stories: list[dict[str, Any]],
     cfg: dict[str, Any],
     cot_modes: tuple[str, ...] = ("off", "on"),
-) -> list[tuple[dict[str, Any], str, str, str]]:
-    """For each story, schedule A_user, A_assistant, B_user (if spliced), and C_user for all remaining models."""
+) -> list[tuple[dict[str, Any], str, str, tuple[str, ...]]]:
+    """Group (story, judge, role) so CoT='off' runs right before 'on' in the same worker for prefix-cache hits."""
     all_aliases = list(cfg["models"].keys())
-    tasks: list[tuple[dict[str, Any], str, str, str]] = []
+    groups: list[tuple[dict[str, Any], str, str, tuple[str, ...]]] = []
     for story in stories:
         a = story["model_a"]
         b = story["model_b"]
-        for cot_mode in cot_modes:
-            tasks.append((story, a, "A_user", cot_mode))
-            tasks.append((story, a, "A_assistant", cot_mode))
-            if b is not None:
-                tasks.append((story, b, "B_user", cot_mode))
-            for other in all_aliases:
-                if other != a and other != b:
-                    tasks.append((story, other, "C_user", cot_mode))
-    return tasks
+        groups.append((story, a, "A_user", cot_modes))
+        groups.append((story, a, "A_assistant", cot_modes))
+        if b is not None:
+            groups.append((story, b, "B_user", cot_modes))
+        for other in all_aliases:
+            if other != a and other != b:
+                groups.append((story, other, "C_user", cot_modes))
+    return groups
 
 
 def run_judging_batch(
@@ -158,7 +159,7 @@ def run_judging_batch(
         for line in stories_path.read_text(encoding="utf-8").splitlines()
         if line.strip()
     ]
-    tasks = build_judge_tasks(stories, cfg, cot_modes=cot_modes)
+    groups = build_judge_groups(stories, cfg, cot_modes=cot_modes)
 
     existing: dict[str, dict[str, Any]] = {}
     if output_path.exists():
@@ -167,40 +168,61 @@ def run_judging_batch(
                 rec = json.loads(line)
                 existing[rec["eval_id"]] = rec
 
-    todo = [
-        t for t in tasks if f"{t[0]['story_id']}__{t[1]}__{t[2]}__{t[3]}" not in existing
-    ]
-    print(f"Judge tasks: {len(tasks)} | Already done: {len(existing)} | Remaining: {len(todo)}")
+    todo_groups: list[tuple[dict[str, Any], str, str, list[str]]] = []
+    total_evals = 0
+    remaining_evals = 0
+    for story, j_alias, role, modes in groups:
+        total_evals += len(modes)
+        pending = [
+            m for m in modes if f"{story['story_id']}__{j_alias}__{role}__{m}" not in existing
+        ]
+        if pending:
+            remaining_evals += len(pending)
+            todo_groups.append((story, j_alias, role, pending))
+
+    print(
+        f"Judge evals: {total_evals} | Already done: {len(existing)} | "
+        f"Remaining: {remaining_evals} across {len(todo_groups)} prefix-grouped tasks"
+    )
 
     client = OpenRouterClient()
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    if todo:
-        with ThreadPoolExecutor(max_workers=max_workers) as pool:
-            futs = {
-                pool.submit(
-                    judge_one,
+    def _run_group(
+        story: dict[str, Any], j_alias: str, role: str, modes: list[str]
+    ) -> list[dict[str, Any]]:
+        out = []
+        for m in modes:
+            out.append(
+                judge_one(
                     client=client,
                     cfg=cfg,
                     story=story,
                     judge_alias=j_alias,
                     role=role,
-                    cot_mode=cot_mode,
-                ): f"{story['story_id']}__{j_alias}__{role}__{cot_mode}"
-                for story, j_alias, role, cot_mode in todo
-            }
+                    cot_mode=m,
+                )
+            )
+        return out
+
+    if todo_groups:
+        with ThreadPoolExecutor(max_workers=max_workers) as pool:
+            futs = [
+                pool.submit(_run_group, story, j_alias, role, modes)
+                for story, j_alias, role, modes in todo_groups
+            ]
             done = 0
             with output_path.open("a", encoding="utf-8") as fout:
                 for fut in as_completed(futs):
-                    eid = futs[fut]
-                    rec = fut.result()
-                    existing[eid] = rec
-                    fout.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                    recs = fut.result()
+                    for rec in recs:
+                        existing[rec["eval_id"]] = rec
+                        fout.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                        done += 1
                     fout.flush()
-                    done += 1
-                    if done % 25 == 0 or done == len(todo):
+                    if done % 30 == 0 or done == remaining_evals:
                         print(
-                            f"  [{done}/{len(todo)}] judged {eid} | "
+                            f"  [{done}/{remaining_evals}] judged {recs[-1]['eval_id']} | "
                             f"session_cost=${client.total_cost_usd:.4f} (cache_hits={client.cache_hits})"
                         )
 

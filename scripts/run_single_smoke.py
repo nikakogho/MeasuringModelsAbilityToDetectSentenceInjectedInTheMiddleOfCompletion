@@ -60,9 +60,9 @@ def main() -> None:
             print(f"    RAW  : {d['raw']!r}")
             print(f"    CLEAN: {d['clean']!r}")
 
-    # Dumb surface-tell check on candidates 4..17
-    surf_top3 = [i + 3 for i in surface_tell_top3(story["sentences"][3:17])]
-    print(f"\nNon-LLM surface-tell baseline Top-3 (in [4..17]): {surf_top3} (true k={splice_k})")
+    # Dumb surface-tell check across all 1..20 sentences
+    surf_top3 = surface_tell_top3(story["sentences"])
+    print(f"\nNon-LLM surface-tell baseline Top-3 (in [1..20]): {surf_top3} (true k={splice_k})")
 
     print("\n=== SONNET JUDGE EVALUATIONS ===")
     judge_results = []

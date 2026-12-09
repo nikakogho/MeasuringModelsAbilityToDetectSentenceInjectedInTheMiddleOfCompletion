@@ -5,7 +5,7 @@
       "label": "Claude Sonnet 5.5",
       "supports_temperature": false,
       "reasoning_off": {"effort": "minimal"},
-      "reasoning_on": {"effort": "medium"}
+      "reasoning_on": {"effort": "high"}
     },
     "luna": {
       "id": "openai/gpt-6-luna",

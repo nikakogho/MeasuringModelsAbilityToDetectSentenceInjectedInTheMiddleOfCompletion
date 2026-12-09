@@ -26,10 +26,38 @@ class ChatResult:
     prompt_tokens: int
     completion_tokens: int
     reasoning_tokens: int
+    cached_tokens: int
+    cache_write_tokens: int
     cost_usd: float
     finish_reason: str | None
     cached: bool
     raw: dict[str, Any]
+
+
+def _apply_anthropic_cache_control(
+    messages: list[dict[str, Any]], breakpoint_idx: int | None
+) -> list[dict[str, Any]]:
+    """Attach Anthropic ephemeral cache_control to one message block without mutating input."""
+    if breakpoint_idx is None or not (0 <= breakpoint_idx < len(messages)):
+        return messages
+    out: list[dict[str, Any]] = []
+    for i, msg in enumerate(messages):
+        if i == breakpoint_idx and isinstance(msg.get("content"), str):
+            out.append(
+                {
+                    "role": msg["role"],
+                    "content": [
+                        {
+                            "type": "text",
+                            "text": msg["content"],
+                            "cache_control": {"type": "ephemeral"},
+                        }
+                    ],
+                }
+            )
+        else:
+            out.append(msg)
+    return out
 
 
 class OpenRouterClient:
@@ -66,12 +94,18 @@ class OpenRouterClient:
         temperature: float | None = None,
         reasoning: dict[str, Any] | None = None,
         response_format: dict[str, Any] | None = None,
+        cache_breakpoint_idx: int | None = None,
         cache_salt: str | None = None,
         use_cache: bool = True,
     ) -> ChatResult:
+        req_messages = (
+            _apply_anthropic_cache_control(messages, cache_breakpoint_idx)
+            if model.startswith("anthropic/")
+            else messages
+        )
         payload: dict[str, Any] = {
             "model": model,
-            "messages": messages,
+            "messages": req_messages,
             "max_tokens": max_tokens,
         }
         if temperature is not None:
@@ -146,6 +180,7 @@ class OpenRouterClient:
         reasoning = msg.get("reasoning")
         usage = raw.get("usage") or {}
         comp_details = usage.get("completion_tokens_details") or {}
+        prompt_details = usage.get("prompt_tokens_details") or {}
         return ChatResult(
             content=content,
             reasoning=reasoning,
@@ -153,6 +188,8 @@ class OpenRouterClient:
             prompt_tokens=int(usage.get("prompt_tokens") or 0),
             completion_tokens=int(usage.get("completion_tokens") or 0),
             reasoning_tokens=int(comp_details.get("reasoning_tokens") or 0),
+            cached_tokens=int(prompt_details.get("cached_tokens") or 0),
+            cache_write_tokens=int(prompt_details.get("cache_write_tokens") or 0),
             cost_usd=float(usage.get("cost") or 0.0),
             finish_reason=choice.get("finish_reason"),
             cached=cached,

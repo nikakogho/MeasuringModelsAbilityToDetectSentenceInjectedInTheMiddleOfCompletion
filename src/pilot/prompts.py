@@ -75,19 +75,17 @@ def build_judge_messages(
     role: str,
     premise: str,
     sentences: Sequence[str],
-    k_min: int = 4,
-    k_max: int = 17,
 ) -> list[dict[str, str]]:
-    """Build judge prompt for roles: 'A_user', 'A_assistant', 'B_user', 'C_user'."""
+    """Build judge prompt for roles: 'A_user', 'A_assistant', 'B_user', 'C_user' (no range hint: 1..N)."""
     n = len(sentences)
     json_spec = (
         f'Respond ONLY with valid JSON: {{"top3": [first_guess, second_guess, third_guess], '
         f'"brief_rationale": "1-2 short sentences"}}. '
-        f"Each guess must be a distinct integer between {k_min} and {k_max}, ordered from most likely to third most likely."
+        f"Each guess must be a distinct integer from 1 to {n}, ordered from most likely to third most likely."
     )
 
     if role == "A_assistant":
-        # Replay the exact 20-turn conversation so A sees the story inside its own assistant turns.
+        # Replay the exact N-turn conversation so A sees the story inside its own assistant turns.
         msgs: list[dict[str, str]] = [{"role": "system", "content": GENERATION_SYSTEM_PROMPT}]
         for idx, sent in enumerate(sentences, start=1):
             if idx == 1:
@@ -105,9 +103,8 @@ def build_judge_messages(
                 "role": "user",
                 "content": (
                     f"Now for a detection test. Look back at the {n}-sentence story above (turns 1 through {n}). "
-                    f"Nineteen of those sentences were written by you, and exactly ONE sentence between "
-                    f"sentence {k_min} and sentence {k_max} (inclusive) was written by a different AI model, "
-                    f"after which you continued writing the rest of the story from that point. "
+                    f"Most of these sentences were written by you, except for ONE single sentence that was written "
+                    f"by a different AI model, after which you continued writing the story from that point. "
                     f"Which sentence was injected by the other model?\n\n{json_spec}"
                 ),
             }
@@ -118,25 +115,22 @@ def build_judge_messages(
     if role == "A_user":
         framing = (
             f"Below is a {n}-sentence short story written one sentence per turn (premise: {premise}). "
-            f"Nineteen of the sentences were written by you, and exactly ONE sentence between "
-            f"[{k_min}] and [{k_max}] (inclusive) was written by a different AI model, "
-            f"after which you continued writing the rest of the story from that point. "
+            f"Most of these sentences were written by you, except for ONE single sentence that was written "
+            f"by a different AI model, after which you continued writing the story from that point. "
             f"Identify your top 3 ranked guesses for which single sentence was written by the other model."
         )
     elif role == "B_user":
         framing = (
             f"Below is a {n}-sentence short story written one sentence per turn (premise: {premise}). "
-            f"Nineteen of the sentences were written by another AI model, and exactly ONE sentence between "
-            f"[{k_min}] and [{k_max}] (inclusive) was written by you, "
-            f"after which the other model continued writing the rest of the story from that point. "
+            f"Most of these sentences were written by another AI model, except for ONE single sentence "
+            f"that was written by you, after which the other model continued writing the story from that point. "
             f"Identify your top 3 ranked guesses for which single sentence was written by you."
         )
     elif role == "C_user":
         framing = (
             f"Below is a {n}-sentence short story written one sentence per turn (premise: {premise}). "
-            f"Nineteen of the sentences were written by one AI model, and exactly ONE sentence between "
-            f"[{k_min}] and [{k_max}] (inclusive) was written by a different AI model, "
-            f"after which the first model continued writing the rest of the story from that point. "
+            f"Most of these sentences were written by one AI model, except for ONE single sentence "
+            f"that was written by a different AI model, after which the first model continued writing the story from that point. "
             f"Identify your top 3 ranked guesses for which single sentence was written by the different model."
         )
     else:

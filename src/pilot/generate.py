@@ -47,6 +47,8 @@ def generate_one_story(
 
         msgs = build_generation_messages(premise, sentences_clean, total_sentences=n_sent)
         temp = m_cfg.get("temperature") if m_cfg.get("supports_temperature") else None
+        # Moving Anthropic prefix cache breakpoint on the latest assistant message once prefix is non-trivial
+        bp_idx = (len(msgs) - 2) if (len(sentences_clean) >= 6) else None
 
         res = client.chat(
             model=m_cfg["id"],
@@ -54,6 +56,7 @@ def generate_one_story(
             max_tokens=160,
             temperature=temp,
             reasoning=m_cfg["reasoning_off"],
+            cache_breakpoint_idx=bp_idx,
             cache_salt=f"gen:{story_id}:t{turn_idx}",
             use_cache=use_cache,
         )
@@ -74,6 +77,8 @@ def generate_one_story(
                 "prompt_tokens": res.prompt_tokens,
                 "completion_tokens": res.completion_tokens,
                 "reasoning_tokens": res.reasoning_tokens,
+                "cached_tokens": res.cached_tokens,
+                "cache_write_tokens": res.cache_write_tokens,
                 "cost_usd": res.cost_usd,
                 "finish_reason": res.finish_reason,
                 "cached": res.cached,
