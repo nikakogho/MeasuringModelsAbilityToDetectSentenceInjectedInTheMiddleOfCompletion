@@ -84,6 +84,7 @@ def judge_one(
         max_tokens=max_tokens,
         temperature=temp,
         reasoning=reasoning,
+        provider=m_cfg.get("provider"),
         cache_breakpoint_idx=bp_idx,
         cache_salt=f"judge_v2:{eval_id}",
         use_cache=use_cache,

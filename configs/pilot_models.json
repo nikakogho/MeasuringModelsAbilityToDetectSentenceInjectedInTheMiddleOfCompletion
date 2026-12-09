@@ -22,6 +22,7 @@
       "supports_temperature": true,
       "temperature": 0.9,
       "supports_cot_on": true,
+      "provider": {"order": ["Reka", "DeepInfra", "Alibaba", "SiliconFlow"], "ignore": ["River", "Wafer", "Modal", "ModelRun"]},
       "reasoning_off": {"enabled": false},
       "reasoning_on": {"max_tokens": 4096}
     },

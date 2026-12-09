@@ -56,6 +56,7 @@ def generate_one_story(
             max_tokens=160,
             temperature=temp,
             reasoning=m_cfg["reasoning_off"],
+            provider=m_cfg.get("provider"),
             cache_breakpoint_idx=bp_idx,
             cache_salt=f"gen:{story_id}:t{turn_idx}",
             use_cache=use_cache,

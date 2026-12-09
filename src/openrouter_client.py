@@ -94,6 +94,7 @@ class OpenRouterClient:
         temperature: float | None = None,
         reasoning: dict[str, Any] | None = None,
         response_format: dict[str, Any] | None = None,
+        provider: dict[str, Any] | None = None,
         cache_breakpoint_idx: int | None = None,
         cache_salt: str | None = None,
         use_cache: bool = True,
@@ -130,15 +131,23 @@ class OpenRouterClient:
                     self.cache_hits += 1
                 return parsed
 
-        body = json.dumps(payload).encode("utf-8")
         headers = {
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json",
             "X-Title": "Mid-Stream Splice Awareness Pilot",
         }
 
+        bad_providers: list[str] = []
         last_err: Exception | None = None
         for attempt in range(self.max_retries):
+            req_payload = dict(payload)
+            if provider is not None or bad_providers:
+                p_cfg = dict(provider or {})
+                if bad_providers:
+                    merged_ignore = list(dict.fromkeys(list(p_cfg.get("ignore") or []) + bad_providers))
+                    p_cfg["ignore"] = merged_ignore
+                req_payload["provider"] = p_cfg
+            body = json.dumps(req_payload).encode("utf-8")
             req = urllib.request.Request(
                 OPENROUTER_CHAT_URL, data=body, headers=headers, method="POST"
             )
@@ -152,8 +161,11 @@ class OpenRouterClient:
                     self.total_calls += 1
                     self.total_cost_usd += res.cost_usd
                 if require_non_empty and not res.content:
+                    prov_name = raw.get("provider")
+                    if isinstance(prov_name, str) and prov_name and prov_name not in bad_providers:
+                        bad_providers.append(prov_name)
                     raise RuntimeError(
-                        f"Empty content from {model} (provider={raw.get('provider')}, finish={res.finish_reason})"
+                        f"Empty content from {model} (provider={prov_name}, finish={res.finish_reason})"
                     )
                 if use_cache:
                     cpath.parent.mkdir(parents=True, exist_ok=True)
