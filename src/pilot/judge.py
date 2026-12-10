@@ -78,6 +78,11 @@ def judge_one(
     bp_idx = (len(msgs) - 2) if role in ("A_assistant", "C_assistant") else (len(msgs) - 1)
 
     eval_id = f"{story['story_id']}__{judge_alias}__{role}__{cot_mode}"
+    prov_cfg = (
+        m_cfg.get("provider_cot_on")
+        if (cot_mode == "on" and m_cfg.get("provider_cot_on"))
+        else m_cfg.get("provider")
+    )
     try:
         res = client.chat(
             model=m_cfg["id"],
@@ -85,7 +90,7 @@ def judge_one(
             max_tokens=max_tokens,
             temperature=temp,
             reasoning=reasoning,
-            provider=m_cfg.get("provider"),
+            provider=prov_cfg,
             cache_breakpoint_idx=bp_idx,
             cache_salt=f"judge_v2:{eval_id}",
             use_cache=use_cache,
