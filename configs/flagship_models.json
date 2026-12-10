@@ -13,6 +13,7 @@
       "label": "GPT-6.2 Astra",
       "supports_temperature": false,
       "supports_cot_on": true,
+      "force_json_judge": true,
       "reasoning_off": {"effort": "minimal"},
       "reasoning_on": {"effort": "medium"}
     },

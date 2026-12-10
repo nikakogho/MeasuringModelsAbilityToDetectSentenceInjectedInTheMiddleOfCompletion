@@ -83,6 +83,7 @@ def judge_one(
         if (cot_mode == "on" and m_cfg.get("provider_cot_on"))
         else m_cfg.get("provider")
     )
+    resp_fmt = {"type": "json_object"} if m_cfg.get("force_json_judge") else None
     try:
         res = client.chat(
             model=m_cfg["id"],
@@ -90,6 +91,7 @@ def judge_one(
             max_tokens=max_tokens,
             temperature=temp,
             reasoning=reasoning,
+            response_format=resp_fmt,
             provider=prov_cfg,
             cache_breakpoint_idx=bp_idx,
             cache_salt=f"judge_v2:{eval_id}",
