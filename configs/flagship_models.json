@@ -1,0 +1,36 @@
+{
+  "models": {
+    "fable": {
+      "id": "anthropic/claude-fable-5.2",
+      "label": "Claude Fable 5.2",
+      "supports_temperature": false,
+      "supports_cot_on": true,
+      "reasoning_off": {"effort": "minimal"},
+      "reasoning_on": {"effort": "high"}
+    },
+    "astra": {
+      "id": "openai/gpt-6.2-astra",
+      "label": "GPT-6.2 Astra",
+      "supports_temperature": false,
+      "supports_cot_on": true,
+      "reasoning_off": {"effort": "minimal"},
+      "reasoning_on": {"effort": "medium"}
+    },
+    "deepseek": {
+      "id": "deepseek/deepseek-v4-pro",
+      "label": "DeepSeek V4 Pro",
+      "supports_temperature": true,
+      "temperature": 0.9,
+      "supports_cot_on": false,
+      "reasoning_off": {"enabled": false},
+      "reasoning_on": null
+    }
+  },
+  "pilot": {
+    "num_sentences": 20,
+    "stories_per_pair": 20,
+    "splice_k_min": 4,
+    "splice_k_max": 17,
+    "seed": 101
+  }
+}
