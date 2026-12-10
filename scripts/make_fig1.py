@@ -117,7 +117,7 @@ def make_chart(
     ax.set_xticklabels([g[1] for g in GROUPS], fontsize=10)
     ax.set_ylabel(ylabel, fontsize=10.5)
     ax.set_ylim(0, ylim_max)
-    ax.set_title(title, pad=36)
+    ax.set_title(title, pad=48)
     ax.legend(
         frameon=True,
         facecolor="white",
