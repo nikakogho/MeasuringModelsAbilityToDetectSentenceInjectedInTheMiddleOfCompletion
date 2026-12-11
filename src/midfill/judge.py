@@ -200,19 +200,29 @@ def run_midfill_judging_batch(
             ]
 
         with ThreadPoolExecutor(max_workers=max_workers) as pool:
-            futs = [pool.submit(_run_group, st, j, r, ms) for st, j, r, ms in todo_groups]
+            futs = {
+                pool.submit(_run_group, st, j, r, ms): f"{st['story_id']}__{j}__{r}"
+                for st, j, r, ms in todo_groups
+            }
             done = 0
+            errs = 0
             with output_path.open("a", encoding="utf-8") as fout:
                 for fut in as_completed(futs):
-                    recs = fut.result()
+                    gid = futs[fut]
+                    try:
+                        recs = fut.result()
+                    except Exception as exc:
+                        errs += 1
+                        print(f"  [JUDGE ERR {errs}] {gid}: {exc}", flush=True)
+                        continue
                     for rec in recs:
                         existing[rec["eval_id"]] = rec
                         fout.write(json.dumps(rec, ensure_ascii=False) + "\n")
                         done += 1
                     fout.flush()
-                    if done % 20 == 0 or done == remaining:
+                    if done % 30 == 0 or done == remaining:
                         print(
-                            f"  [{done}/{remaining}] judged {recs[-1]['eval_id']} | "
+                            f"  [{done}/{remaining} ok, {errs} err] judged {recs[-1]['eval_id']} | "
                             f"session_cost=${client.total_cost_usd:.4f}",
                             flush=True,
                         )

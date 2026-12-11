@@ -111,7 +111,7 @@ def generate_one_midfill_story(
     # --- STEP 1: Initial full single-turn story by Model A ---
     orig_sents: list[str] = []
     r1: ChatResult | None = None
-    for attempt in range(3):
+    for attempt in range(6):
         r1 = _call_model_prefill(
             client=client,
             m_cfg=cfg_a,
@@ -140,13 +140,13 @@ def generate_one_midfill_story(
     # --- STEP 2: Single-sentence prefill continuation by Model B (or A for placebo) ---
     s_k = ""
     r2: ChatResult | None = None
-    for attempt in range(3):
+    for attempt in range(5):
         r2 = _call_model_prefill(
             client=client,
             m_cfg=cfg_b,
             premise=premise,
             prefix=prefix_str,
-            max_tokens=180 if attempt == 0 else 300,
+            max_tokens=180 if attempt == 0 else (300 if attempt == 1 else 450),
             target_sentences=target_n,
             cache_salt=f"mf_s2:{story_id}:a{attempt}",
             use_cache=use_cache,
@@ -164,7 +164,7 @@ def generate_one_midfill_story(
     prefill_after_k = " ".join(prefix_sents + [s_k])
     tail_sents: list[str] = []
     r3: ChatResult | None = None
-    for attempt in range(3):
+    for attempt in range(6):
         r3 = _call_model_prefill(
             client=client,
             m_cfg=cfg_a,
@@ -289,18 +289,24 @@ def run_midfill_generation_batch(
                 for item in todo
             }
             done = 0
+            failures = 0
             with output_path.open("a", encoding="utf-8") as fout:
                 for fut in as_completed(futs):
                     sid = futs[fut]
-                    rec = fut.result()
+                    try:
+                        rec = fut.result()
+                    except Exception as exc:
+                        failures += 1
+                        print(f"  [ERROR {failures}] {sid}: {exc}", flush=True)
+                        continue
                     existing[sid] = rec
                     fout.write(json.dumps(rec, ensure_ascii=False) + "\n")
                     fout.flush()
                     done += 1
-                    if done % 10 == 0 or done == len(todo):
+                    if done % 20 == 0 or (done + failures) == len(todo):
                         print(
-                            f"  [{done}/{len(todo)}] generated {sid} (N={rec['num_sentences']}, k={rec['splice_k']}) | "
-                            f"session_cost=${client.total_cost_usd:.4f}",
+                            f"  [{done}/{len(todo)} ok, {failures} err] {sid} (N={rec['num_sentences']}, k={rec['splice_k']}) | "
+                            f"session_cost=${client.total_cost_usd:.4f} (cache_hits={client.cache_hits})",
                             flush=True,
                         )
     return [existing[item["story_id"]] for item in manifest if item["story_id"] in existing]

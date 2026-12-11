@@ -4,6 +4,7 @@
       "id": "anthropic/claude-opus-4.5",
       "label": "Claude Opus 4.5",
       "prefill_mode": "chat",
+      "provider": {"ignore": ["Azure"]},
       "supports_temperature": false,
       "supports_cot_on": true,
       "force_json_judge": false,
