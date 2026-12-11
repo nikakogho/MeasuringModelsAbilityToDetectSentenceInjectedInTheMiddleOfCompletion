@@ -1,0 +1,51 @@
+{
+  "models": {
+    "opus45": {
+      "id": "anthropic/claude-opus-4.5",
+      "label": "Claude Opus 4.5",
+      "provider": {"ignore": ["Azure"]},
+      "supports_temperature": false,
+      "supports_cot_on": false,
+      "reasoning_off": {"enabled": false},
+      "reasoning_on": null
+    },
+    "deepseek": {
+      "id": "deepseek/deepseek-v4-pro",
+      "label": "DeepSeek V4 Pro",
+      "provider": {"order": ["DeepInfra", "Alibaba"], "allow_fallbacks": true},
+      "supports_temperature": true,
+      "temperature": 0.9,
+      "supports_cot_on": false,
+      "reasoning_off": {"enabled": false},
+      "reasoning_on": null
+    },
+    "qwen235b": {
+      "id": "qwen/qwen3-235b-a22b-2507",
+      "label": "Qwen3 235B",
+      "provider": {"order": ["DeepInfra", "Together", "Fireworks"], "allow_fallbacks": true},
+      "supports_temperature": true,
+      "temperature": 0.9,
+      "supports_cot_on": false,
+      "reasoning_off": null,
+      "reasoning_on": null
+    },
+    "llama70b": {
+      "id": "meta-llama/llama-3.3-70b-instruct",
+      "label": "Llama 3.3 70B",
+      "provider": {"order": ["DeepInfra", "Together", "Fireworks"], "allow_fallbacks": true},
+      "supports_temperature": true,
+      "temperature": 0.9,
+      "supports_cot_on": false,
+      "reasoning_off": null,
+      "reasoning_on": null
+    }
+  },
+  "pilot": {
+    "num_sentences": 20,
+    "stories_per_pair": 20,
+    "placebos_per_model": 5,
+    "splice_k_min": 4,
+    "splice_k_max": 17,
+    "seed": 303
+  }
+}
