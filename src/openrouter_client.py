@@ -16,6 +16,7 @@ from typing import Any
 from src.env_loader import PROJECT_ROOT, get_project_key
 
 OPENROUTER_CHAT_URL = "https://openrouter.ai/api/v1/chat/completions"
+OPENROUTER_COMPLETIONS_URL = "https://openrouter.ai/api/v1/completions"
 
 
 @dataclass
@@ -190,6 +191,115 @@ class OpenRouterClient:
             time.sleep(sleep_s)
 
         raise RuntimeError(f"Failed after {self.max_retries} attempts for {model}: {last_err}")
+
+    def complete_raw(
+        self,
+        *,
+        model: str,
+        prompt: str,
+        max_tokens: int = 256,
+        temperature: float | None = None,
+        provider: dict[str, Any] | None = None,
+        cache_salt: str | None = None,
+        use_cache: bool = True,
+        require_non_empty: bool = True,
+    ) -> ChatResult:
+        """Call OpenRouter's /api/v1/completions raw text endpoint (used for DeepSeek true midfill)."""
+        payload: dict[str, Any] = {
+            "model": model,
+            "prompt": prompt,
+            "max_tokens": max_tokens,
+        }
+        if temperature is not None:
+            payload["temperature"] = temperature
+
+        cache_payload = dict(payload)
+        cache_payload["_endpoint"] = "completions"
+        if cache_salt is not None:
+            cache_payload["_cache_salt"] = cache_salt
+        key = self._cache_key(cache_payload)
+        cpath = self._cache_path(key)
+
+        if use_cache and cpath.exists():
+            raw = json.loads(cpath.read_text(encoding="utf-8"))
+            parsed = self._parse_completion_response(raw, cached=True)
+            if (not require_non_empty) or parsed.content:
+                with self._lock:
+                    self.cache_hits += 1
+                return parsed
+
+        headers = {
+            "Authorization": f"Bearer {self.api_key}",
+            "Content-Type": "application/json",
+            "X-Title": "Mid-Stream Splice Awareness Midfill",
+        }
+        bad_providers: list[str] = []
+        last_err: Exception | None = None
+        for attempt in range(self.max_retries):
+            req_payload = dict(payload)
+            if provider is not None or bad_providers:
+                p_cfg = dict(provider or {})
+                if bad_providers:
+                    p_cfg["ignore"] = list(dict.fromkeys(list(p_cfg.get("ignore") or []) + bad_providers))
+                req_payload["provider"] = p_cfg
+            body = json.dumps(req_payload).encode("utf-8")
+            req = urllib.request.Request(
+                OPENROUTER_COMPLETIONS_URL, data=body, headers=headers, method="POST"
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                    raw = json.loads(resp.read().decode("utf-8"))
+                if "error" in raw:
+                    raise RuntimeError(f"OpenRouter API error: {raw['error']}")
+                res = self._parse_completion_response(raw, cached=False)
+                with self._lock:
+                    self.total_calls += 1
+                    self.total_cost_usd += res.cost_usd
+                if require_non_empty and not res.content:
+                    prov_name = raw.get("provider")
+                    if isinstance(prov_name, str) and prov_name and prov_name not in bad_providers:
+                        bad_providers.append(prov_name)
+                    raise RuntimeError(f"Empty completion from {model} (provider={prov_name})")
+                if use_cache:
+                    cpath.parent.mkdir(parents=True, exist_ok=True)
+                    tmp = cpath.with_suffix(".tmp")
+                    tmp.write_text(json.dumps(raw, ensure_ascii=False), encoding="utf-8")
+                    tmp.replace(cpath)
+                return res
+            except urllib.error.HTTPError as e:
+                err_body = ""
+                try:
+                    err_body = e.read().decode("utf-8", errors="replace")
+                except Exception:
+                    pass
+                last_err = RuntimeError(f"HTTP {e.code} for {model}: {err_body[:500]}")
+                if e.code in (400, 401, 402, 403, 404, 422):
+                    raise last_err
+            except Exception as e:
+                last_err = e
+            time.sleep((1.5 ** attempt) + random.uniform(0.1, 0.6))
+        raise RuntimeError(f"Failed raw completion after {self.max_retries} attempts for {model}: {last_err}")
+
+    @staticmethod
+    def _parse_completion_response(raw: dict[str, Any], *, cached: bool) -> ChatResult:
+        choice = (raw.get("choices") or [{}])[0]
+        content = (choice.get("text") or "").strip()
+        usage = raw.get("usage") or {}
+        prompt_details = usage.get("prompt_tokens_details") or {}
+        return ChatResult(
+            content=content,
+            reasoning=None,
+            model=raw.get("model", ""),
+            prompt_tokens=int(usage.get("prompt_tokens") or 0),
+            completion_tokens=int(usage.get("completion_tokens") or 0),
+            reasoning_tokens=0,
+            cached_tokens=int(prompt_details.get("cached_tokens") or 0),
+            cache_write_tokens=int(prompt_details.get("cache_write_tokens") or 0),
+            cost_usd=float(usage.get("cost") or 0.0),
+            finish_reason=choice.get("finish_reason"),
+            cached=cached,
+            raw=raw,
+        )
 
     @staticmethod
     def _parse_response(raw: dict[str, Any], *, cached: bool) -> ChatResult:

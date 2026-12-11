@@ -1,0 +1,61 @@
+{
+  "models": {
+    "opus45": {
+      "id": "anthropic/claude-opus-4.5",
+      "label": "Claude Opus 4.5",
+      "prefill_mode": "chat",
+      "supports_temperature": false,
+      "supports_cot_on": true,
+      "force_json_judge": false,
+      "reasoning_off": {"enabled": false},
+      "reasoning_on": {"max_tokens": 2048}
+    },
+    "deepseek": {
+      "id": "deepseek/deepseek-v4-pro",
+      "label": "DeepSeek V4 Pro",
+      "prefill_mode": "completions_deepseek",
+      "provider": {"only": ["DeepInfra"], "allow_fallbacks": false},
+      "supports_temperature": true,
+      "temperature": 0.9,
+      "supports_cot_on": false,
+      "force_json_judge": false,
+      "reasoning_off": {"enabled": false},
+      "reasoning_on": null
+    },
+    "qwen235b": {
+      "id": "qwen/qwen3-235b-a22b-2507",
+      "label": "Qwen3 235B",
+      "prefill_mode": "completions_qwen",
+      "provider": {"only": ["DeepInfra"], "allow_fallbacks": false},
+      "supports_temperature": true,
+      "temperature": 0.9,
+      "supports_cot_on": false,
+      "force_json_judge": false,
+      "reasoning_off": null,
+      "reasoning_on": null
+    },
+    "llama70b": {
+      "id": "meta-llama/llama-3.3-70b-instruct",
+      "label": "Llama 3.3 70B",
+      "prefill_mode": "completions_llama3",
+      "provider": {"only": ["DeepInfra"], "allow_fallbacks": false},
+      "supports_temperature": true,
+      "temperature": 0.9,
+      "supports_cot_on": false,
+      "force_json_judge": false,
+      "reasoning_off": null,
+      "reasoning_on": null
+    }
+  },
+  "midfill": {
+    "target_sentences": 20,
+    "min_sentences": 14,
+    "max_sentences": 28,
+    "stories_per_pair": 20,
+    "placebos_per_model": 10,
+    "k_min": 4,
+    "k_max": 16,
+    "min_tail_sentences": 3,
+    "seed": 2026
+  }
+}
